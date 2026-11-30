@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Materials, furniture and light — Skanna</title>
+<meta name="description" content="What Skanna viewers can change in a published twin, and what BIM Author offers today: surface materials and 113 furniture and equipment objects, each exported as its own IFC class.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="alternate icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Skanna">
+<meta property="og:title" content="Materials, furniture and light in Skanna">
+<meta property="og:description" content="What Skanna viewers can change in a published twin, and what BIM Author offers today: surface materials and 113 furniture and equipment objects, each exported as its own IFC class.">
+<meta property="og:image" content="https://skanna.site/assets/og-image.png">
+<meta property="og:url" content="https://skanna.site/materials-and-furniture.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://skanna.site/assets/og-image.png">
+<style>
+  /* Layout: the skanna.site subpage template (dark grid, one 980px column), extended with swatch rows, a product grid and a coverage table. */
+  :root {
+    --bg: #0b0b12; --bg2: #0a0a0f; --table: #0d0d16;
+    --panel: rgba(255,255,255,0.05); --rule: rgba(255,255,255,0.10);
+    --text: #f2f2f7; --muted: rgba(255,255,255,0.60); --faint: rgba(255,255,255,0.38);
+    --accent: #a78bfa; --accent-deep: #7c5cf0; --ok: #7ee0a8;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: linear-gradient(180deg, #12121d 0%, var(--bg) 40%, var(--bg2) 100%);
+    background-color: var(--bg);
+    color: var(--text);
+    font: 17px/1.6 var(--font);
+    -webkit-font-smoothing: antialiased;
+  }
+  .grid-bg {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.045) 0.5px, transparent 0.5px),
+      linear-gradient(90deg, rgba(255,255,255,0.045) 0.5px, transparent 0.5px);
+    background-size: 38px 38px;
+    mask-image: linear-gradient(180deg, rgba(0,0,0,0.9), rgba(0,0,0,0.25) 60%, transparent);
+    -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.9), rgba(0,0,0,0.25) 60%, transparent);
+  }
+  main {
+    position: relative; z-index: 1; max-width: 980px; margin: 0 auto;
+    padding-left: max(24px, env(safe-area-inset-left, 0px));
+    padding-right: max(24px, env(safe-area-inset-right, 0px));
+    padding-block: 0 64px;
+  }
+  nav.top { display: flex; align-items: center; gap: 12px; padding: 28px 0 0; }
+  nav.top .name { font-weight: 700; letter-spacing: 0.02em; }
+  nav.top .spacer { flex: 1; }
+  nav.top a.back { color: var(--muted); font-size: 0.88em; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  header.page { padding: 46px 0 8px; }
+  .kicker {
+    font-family: var(--mono); font-size: 0.72em; font-weight: 700; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 18px;
+  }
+  header.page h1 {
+    font-size: clamp(1.9em, 3.6vw, 2.5em); line-height: 1.1;
+    margin: 0 0 18px; font-weight: 800; letter-spacing: -0.025em; text-wrap: balance;
+  }
+  header.page p.lede { margin: 0; color: var(--muted); font-size: 1.06em; max-width: 68ch; }
+  header.page p.lede strong { color: var(--text); }
+  .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+  .toc a, .chips a {
+    font-size: 0.82em; color: var(--muted); border: 1px solid var(--rule);
+    border-radius: 999px; padding: 5px 13px; white-space: nowrap;
+  }
+  .toc a:hover, .chips a:hover { text-decoration: none; color: var(--text); border-color: rgba(255,255,255,0.3); }
+  section { padding: 44px 0; border-top: 1px solid var(--rule); }
+  header.page + section { margin-top: 36px; }
+  h2 {
+    font-size: 0.85em; font-weight: 700; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--faint); margin: 0 0 14px;
+  }
+  h3.sub { font-size: 1.15em; font-weight: 700; margin: 0 0 12px; color: var(--text); text-wrap: balance; }
+  .section-lede { margin: 0 0 28px; color: var(--muted); font-size: 1em; max-width: 760px; }
+  .section-lede strong { color: var(--text); }
+  .features { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .card { background: var(--panel); border: 1px solid var(--rule); border-radius: 14px; padding: 20px 22px; min-width: 0; }
+  .card h3 { margin: 0 0 6px; font-size: 1.02em; }
+  .card p { margin: 0; color: var(--muted); font-size: 0.92em; }
+  .card .glyph { color: var(--accent); font-family: var(--mono); font-size: 0.72em; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 10px; }
+  .box {
+    margin-top: 22px; background: var(--panel);
+    border: 1px solid rgba(167,139,250,0.35); border-radius: 14px;
+    padding: 18px 22px; color: var(--muted); font-size: 0.94em;
+  }
+  .box strong { color: var(--text); }
+  .note { margin: 22px 0 0; color: var(--muted); font-size: 0.96em; max-width: 760px; }
+  .note strong { color: var(--text); }
+
+  /* Steps: a real sequence, so it is numbered */
+  ol.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: step; }
+  ol.steps li {
+    counter-increment: step; display: grid; grid-template-columns: 44px minmax(0, 1fr);
+    gap: 4px 14px; padding: 16px 0; border-bottom: 1px solid var(--rule);
+  }
+  ol.steps li:last-child { border-bottom: 0; }
+  ol.steps li::before {
+    content: counter(step); font-family: var(--mono); font-size: 0.8em; color: var(--accent);
+    border: 1px solid rgba(167,139,250,0.4); border-radius: 999px; width: 30px; height: 30px;
+    display: grid; place-items: center; margin-top: 1px;
+  }
+  ol.steps b { display: block; color: var(--text); font-weight: 650; }
+  ol.steps span { color: var(--muted); font-size: 0.94em; }
+
+  /* Swatch rows */
+  .mat { display: grid; gap: 10px 24px; padding: 18px 0; border-bottom: 1px solid var(--rule); }
+  .mat:last-of-type { border-bottom: 0; }
+  @media (min-width: 760px) { .mat { grid-template-columns: 180px minmax(0, 1fr); } }
+  .mat h3 { margin: 0; font-size: 1.02em; }
+  .mat .count { display: block; font-family: var(--mono); font-size: 0.72em; color: var(--faint); letter-spacing: 0.06em; margin-top: 2px; font-weight: 400; }
+  .sws { display: flex; flex-wrap: wrap; gap: 8px 8px; min-width: 0; }
+  .sw {
+    display: inline-flex; align-items: center; gap: 8px; font-size: 0.8em; color: var(--muted);
+    background: var(--panel); border: 1px solid var(--rule); border-radius: 999px; padding: 4px 11px 4px 4px;
+  }
+  .sw i { width: 18px; height: 18px; border-radius: 50%; display: inline-block; flex: none; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.18); }
+  .sw.custom i { background: conic-gradient(#e5484d, #f5d90a, #46a758, #0090ff, #8e4ec6, #e5484d); }
+
+  /* Product library */
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+  .cat { padding-top: 26px; scroll-margin-top: 16px; }
+  .cat h3 { margin: 0 0 4px; font-size: 1.1em; }
+  .cat > p { margin: 0 0 14px; color: var(--faint); font-size: 0.82em; font-family: var(--mono); letter-spacing: 0.04em; }
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  .prod { background: var(--panel); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+  .prod img { display: block; width: 100%; max-width: 100%; aspect-ratio: 1; object-fit: contain; background: #ffffff; }
+  .prod .bd { padding: 12px 14px 14px; display: grid; gap: 2px; align-content: start; }
+  .prod .nm { font-weight: 800; letter-spacing: 0.04em; font-size: 0.92em; }
+  .prod .ty { font-size: 0.88em; color: var(--text); line-height: 1.35; }
+  .prod .dm { font-family: var(--mono); font-size: 0.74em; color: var(--muted); margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .prod .st { font-family: var(--mono); font-size: 0.74em; color: var(--ok); }
+  .prod .fn { font-size: 0.76em; color: var(--faint); margin-top: 6px; line-height: 1.45; }
+
+  /* Coverage table */
+  .table-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 14px; }
+  table.data { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 0.88em; background: var(--table); }
+  table.data th, table.data td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  table.data thead th { color: var(--faint); font-size: 0.82em; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  table.data tbody th { font-weight: 600; color: var(--text); font-size: 0.98em; white-space: nowrap; }
+  table.data td { color: var(--muted); }
+  table.data td.num { font-family: var(--mono); font-size: 0.92em; color: var(--text); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  table.data tbody tr:last-child th, table.data tbody tr:last-child td { border-bottom: 0; }
+  .bar { display: inline-block; width: 70px; height: 6px; border-radius: 3px; background: var(--rule); vertical-align: middle; margin-right: 8px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--ok); }
+  .total { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 0 0 18px; color: var(--muted); font-size: 0.94em; }
+  .total .bar { width: min(320px, 100%); height: 8px; margin: 0; }
+  .total b { color: var(--text); }
+
+  .partners { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+  .partners li { font-size: 0.86em; color: var(--text); background: var(--panel); border: 1px solid var(--rule); border-radius: 999px; padding: 5px 13px; }
+  .two { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); margin-top: 22px; }
+
+  .btn {
+    display: inline-block; padding: 12px 24px; border-radius: 999px;
+    font-weight: 650; font-size: 0.95em;
+    background: linear-gradient(180deg, var(--accent), var(--accent-deep));
+    color: #0b0b12; border: 1px solid rgba(255,255,255,0.18);
+  }
+  .btn:hover { text-decoration: none; filter: brightness(1.08); }
+  .btn-ghost {
+    display: inline-block; padding: 11px 22px; border-radius: 999px;
+    font-weight: 600; font-size: 0.95em; color: var(--text);
+    border: 1px solid var(--rule);
+  }
+  .btn-ghost:hover { text-decoration: none; border-color: rgba(255,255,255,0.3); }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 22px; }
+  .addr { font-family: var(--mono); font-size: 0.85em; color: var(--muted); user-select: all; }
+  footer {
+    border-top: 1px solid var(--rule); padding: 28px 0 0; margin-top: 24px;
+    display: flex; flex-wrap: wrap; gap: 8px 24px;
+    justify-content: space-between; align-items: center;
+    color: var(--faint); font-size: 0.85em;
+  }
+  footer nav.links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  @media (max-width: 520px) {
+    body { font-size: 16px; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .prod .bd { padding: 10px; }
+  }
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+<main>
+  <nav class="top">
+    <svg width="26" height="26" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+      <path d="M50 2 L98 40 L50 98 L2 40 Z" stroke="#f2f2f7" stroke-width="4.5"/>
+      <path d="M50 2 L26 40 M50 2 L74 40 M26 40 L74 40 M26 40 L50 98 M74 40 L50 98 M2 40 L26 40 M74 40 L98 40"
+            stroke="#f2f2f7" stroke-opacity="0.55" stroke-width="3"/>
+    </svg>
+    <span class="name">Skanna</span>
+    <span class="spacer"></span>
+    <a class="back" href="/">← Back to skanna.site</a>
+  </nav>
+
+  <header class="page">
+    <div class="kicker">Documentation · Materials, furniture and light</div>
+    <h1>Give the model its real finishes, its furniture and its light.</h1>
+    <p class="lede">Every Skanna model is a proper IFC file underneath. Publish it as a twin and
+    anyone who opens the link can try materials and colours on walls, floors and ceilings, place
+    furniture, set the lights and move the sun, in their browser, with <strong>no app and no
+    account</strong>. This page documents what is in the library today. <strong>It is the starting
+    point:</strong> we add materials and products by popular demand, and through partnerships with
+    the companies that make them.</p>
+    <nav class="toc" aria-label="On this page">
+      <a href="#viewer">In the twin</a>
+      <a href="#how">How it works</a>
+      <a href="#surfaces">Surface materials</a>
+      <a href="#objects">Furniture and equipment</a>
+      <a href="#ifc">How objects export to IFC</a>
+      <a href="#grow">Adding to the library</a>
+    </nav>
+  </header>
+
+  <section id="viewer">
+    <h2>In the published twin</h2>
+    <h3 class="sub">What the viewer can change</h3>
+    <p class="section-lede">These tools sit in the toolbar of every published twin. Try them on
+    <a href="skanna-demo/">the demo building</a>.</p>
+    <div class="features">
+      <div class="card">
+        <div class="glyph">Materials</div>
+        <h3>Restyle any surface</h3>
+        <p>Click a wall, floor or ceiling and give it a new finish: painted, wood, tile, stone,
+        brick or concrete. The panel names the surface you picked, such as exterior cladding.
+        Reset one surface, or all of them at once.</p>
+      </div>
+      <div class="card">
+        <div class="glyph">Colour and tone</div>
+        <h3>Any paint colour, real tones</h3>
+        <p>Paint takes 24 standard colours, named as in the RAL range, or any custom colour.
+        Wood, tile, stone and brick each come in their own tones, from birch to walnut and from
+        Carrara marble to basalt.</p>
+      </div>
+      <div class="card">
+        <div class="glyph">Furniture and equipment</div>
+        <h3>Place pieces at real size</h3>
+        <p>Pick a piece, then click where it should stand. Click anything you placed to move or
+        remove it. Every piece is listed with its real size in centimetres.</p>
+      </div>
+      <div class="card">
+        <div class="glyph">Lighting</div>
+        <h3>Switch the lights</h3>
+        <p>Turn each fixture on or off, or all at once, and set the colour temperature, for
+        example a warm 2700 K. Each fixture in the list takes you to where it hangs in the
+        model.</p>
+      </div>
+      <div class="card">
+        <div class="glyph">Sun study</div>
+        <h3>The real sun for the site</h3>
+        <p>Set any date and time, or jump to the equinox, midsummer or midwinter. The sun's
+        altitude and azimuth come from the site's real position. Times are local solar time, so
+        shadows compare across the year.</p>
+      </div>
+      <div class="card">
+        <div class="glyph">Click for the data</div>
+        <h3>Every object carries its data</h3>
+        <p>Click a surface and see what it is: type, storey, material, area, thickness, run
+        length and height. In the demo, the exterior cladding is 160.8 m² of plaster.</p>
+      </div>
+      <div class="card">
+        <div class="glyph">Walk, orbit, measure</div>
+        <h3>Look at it any way</h3>
+        <p>Orbit the dollhouse view, walk through it, measure anything, and switch between 3D and
+        the 2D plan. Display styles: Normal, X-ray and Sketch.</p>
+      </div>
+    </div>
+    <p class="box"><strong>Changes are the viewer's own.</strong> Whatever a viewer changes in
+    materials or furniture stays with them. The published model is untouched, so anyone can try
+    finishes on a building without changing the source model.</p>
+  </section>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <h3 class="sub">From the existing building to a twin people can restyle</h3>
+    <ol class="steps">
+      <li><div><b>Bring the building in</b><span>Scan it with LiDAR on an iPhone or iPad, use
+      photos, import CAD (DWG, DXF or IFC), trace a PDF or SVG, bring a 3D model you own, or
+      start from a sketch.</span></div></li>
+      <li><div><b>Model it in BIM Author</b><span>Draw walls, openings, slabs, roofs, stairs,
+      services and finishes in the browser, each object carrying its real specification.
+      Furniture and equipment go in as BIM objects.</span></div></li>
+      <li><div><b>Publish it to a link</b><span>Anyone opens the rendered building in their
+      browser, with no software and no account.</span></div></li>
+      <li><div><b>Viewers make it theirs</b><span>Materials, colours, furniture, lights and sun,
+      as described above.</span></div></li>
+      <li><div><b>The model keeps its outputs</b><span>The same file still gives you IFC, GLB,
+      DXF, SVG and PDF, drawings on your own title block, and areas, quantities and
+      schedules.</span></div></li>
+    </ol>
+  </section>
+
+  <section id="surfaces">
+    <h2>Surface materials</h2>
+    <h3 class="sub">Six materials for walls, floors and ceilings</h3>
+    <p class="section-lede">This is what the Materials panel offers today. The names are the ones
+    shown in the viewer.</p>
+    <div class="mat"><h3>Painted<span class="count">24 colours + custom</span></h3><div class="sws"><span class="sw"><i style="background:#ffffff"></i>Pure white</span><span class="sw"><i style="background:#f6f6f6"></i>Traffic white</span><span class="sw"><i style="background:#fdf4e3"></i>Cream</span><span class="sw"><i style="background:#eae6ca"></i>Oyster white</span><span class="sw"><i style="background:#e6d2b5"></i>Light ivory</span><span class="sw"><i style="background:#e7ebda"></i>Grey white</span><span class="sw"><i style="background:#cfd3cd"></i>Papyrus white</span><span class="sw"><i style="background:#d7d7d7"></i>Light grey</span><span class="sw"><i style="background:#8a9597"></i>Silver grey</span><span class="sw"><i style="background:#8b8c7a"></i>Stone grey</span><span class="sw"><i style="background:#9da1aa"></i>Window grey</span><span class="sw"><i style="background:#474a51"></i>Graphite grey</span><span class="sw"><i style="background:#293133"></i>Anthracite grey</span><span class="sw"><i style="background:#0a0a0a"></i>Jet black</span><span class="sw"><i style="background:#89ac76"></i>Pale green</span><span class="sw"><i style="background:#587246"></i>Reseda green</span><span class="sw"><i style="background:#2f4538"></i>Moss green</span><span class="sw"><i style="background:#5d9b9b"></i>Pastel blue</span><span class="sw"><i style="background:#2a6478"></i>Azure blue</span><span class="sw"><i style="background:#0e294b"></i>Gentian blue</span><span class="sw"><i style="background:#734222"></i>Clay brown</span><span class="sw"><i style="background:#5b3a29"></i>Nut brown</span><span class="sw"><i style="background:#382c1e"></i>Sepia brown</span><span class="sw"><i style="background:#642424"></i>Oxide red</span><span class="sw custom"><i></i>Any custom colour</span></div></div>
+<div class="mat"><h3>Wood<span class="count">5 tones</span></h3><div class="sws"><span class="sw"><i style="background:#e6d3b1"></i>Birch</span><span class="sw"><i style="background:#d9a97c"></i>Beech</span><span class="sw"><i style="background:#be8f57"></i>Oak</span><span class="sw"><i style="background:#6b4a32"></i>Walnut</span><span class="sw"><i style="background:#e9e4d8"></i>Ash</span></div></div>
+<div class="mat"><h3>Tile<span class="count">12 colours</span></h3><div class="sws"><span class="sw"><i style="background:#f2f0eb"></i>Chalk white</span><span class="sw"><i style="background:#ece5d8"></i>Ivory</span><span class="sw"><i style="background:#cfc8bc"></i>Greige</span><span class="sw"><i style="background:#a8a6a1"></i>Concrete grey</span><span class="sw"><i style="background:#4a4a4d"></i>Charcoal</span><span class="sw"><i style="background:#26262a"></i>Graphite</span><span class="sw"><i style="background:#9aa891"></i>Sage</span><span class="sw"><i style="background:#2f4739"></i>Deep green</span><span class="sw"><i style="background:#d9c3a2"></i>Sand</span><span class="sw"><i style="background:#b5674a"></i>Terracotta</span><span class="sw"><i style="background:#a9c2c6"></i>Duck egg</span><span class="sw"><i style="background:#2b3a52"></i>Navy</span></div></div>
+<div class="mat"><h3>Stone<span class="count">16 stones</span></h3><div class="sws"><span class="sw"><i style="background:#eceae5"></i>Carrara marble</span><span class="sw"><i style="background:#f4f1ea"></i>Calacatta gold</span><span class="sw"><i style="background:#f7f6f3"></i>Statuario</span><span class="sw"><i style="background:#1f1f22"></i>Nero Marquina</span><span class="sw"><i style="background:#5a4436"></i>Emperador brown</span><span class="sw"><i style="background:#2c4a3d"></i>Verde Alpi</span><span class="sw"><i style="background:#e6cfa3"></i>Honey onyx</span><span class="sw"><i style="background:#d8c6a8"></i>Travertine</span><span class="sw"><i style="background:#ded7c7"></i>Limestone</span><span class="sw"><i style="background:#d6b98c"></i>Sandstone</span><span class="sw"><i style="background:#3c4248"></i>Slate</span><span class="sw"><i style="background:#c3ab8d"></i>Rustic quartzite</span><span class="sw"><i style="background:#9b9a97"></i>Grey granite</span><span class="sw"><i style="background:#232326"></i>Absolute black granite</span><span class="sw"><i style="background:#4a4a4d"></i>Basalt</span><span class="sw"><i style="background:#eae6de"></i>Terrazzo</span></div></div>
+<div class="mat"><h3>Brick<span class="count">10 bricks</span></h3><div class="sws"><span class="sw"><i style="background:#9d4f3c"></i>Red common</span><span class="sw"><i style="background:#6e2f28"></i>Dark red</span><span class="sw"><i style="background:#7a4a35"></i>Brown blend</span><span class="sw"><i style="background:#b8623c"></i>Terracotta</span><span class="sw"><i style="background:#cbb18a"></i>Buff</span><span class="sw"><i style="background:#c9b073"></i>Yellow stock</span><span class="sw"><i style="background:#8e8d8a"></i>Grey</span><span class="sw"><i style="background:#35343a"></i>Charcoal</span><span class="sw"><i style="background:#ece9e2"></i>White painted</span><span class="sw"><i style="background:#f4f2ee"></i>White glazed</span></div></div>
+<div class="mat"><h3>Concrete<span class="count">1 finish</span></h3><div class="sws"><span class="sw" style="padding-left:11px">One concrete finish, no tone choice</span></div></div>
+  </section>
+
+  <section id="objects">
+    <h2>Furniture and equipment</h2>
+    <h3 class="sub">113 object types in BIM Author, in 14 categories</h3>
+    <p class="section-lede">These are the objects you can place in BIM Author today, shown as BIM
+    Author draws them. They cover furniture, kitchens, bathrooms, lighting, building services,
+    planting, parking and site context. Each one goes into the model at a real size and carries
+    its own IFC class. Sizes are the default outer dimensions in centimetres, width × depth ×
+    height.</p>
+    <nav class="chips" aria-label="Categories"><a href="#cat-general">Living and general</a><a href="#cat-bedroom">Bedroom</a><a href="#cat-kitchen">Kitchen</a><a href="#cat-bathroom">Bathroom and laundry</a><a href="#cat-office">Office</a><a href="#cat-gym">Gym</a><a href="#cat-mep">Lighting and building services</a><a href="#cat-exterior">Outdoor</a><a href="#cat-planting">Planting</a><a href="#cat-circulation">Lifts</a><a href="#cat-parking">Parking</a><a href="#cat-vehicle">Vehicles</a><a href="#cat-context">Site context</a><a href="#cat-generic">Generic shapes</a></nav>
+    <div class="cat" id="cat-general"><h3>Living and general</h3><p>12 object types</p><div class="grid"><article class="prod"><img loading="lazy" src="assets/author/fireplace.png" alt="Fireplace, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Fireplace</div><div class="dm">110 × 35 × 110 cm</div><div class="fn">IfcSpaceHeater</div></div></article><article class="prod"><img loading="lazy" src="assets/author/ac_wall.png" alt="Air conditioner (wall), as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Air conditioner (wall)</div><div class="dm">100 × 30 × 40 cm</div><div class="fn">Mounted 220 cm above the floor</div><div class="fn">IfcUnitaryEquipment</div></div></article><article class="prod"><img loading="lazy" src="assets/author/ac_ceiling.png" alt="Air conditioner (ceiling), as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Air conditioner (ceiling)</div><div class="dm">80 × 80 × 30 cm</div><div class="fn">On the ceiling</div><div class="fn">IfcUnitaryEquipment</div></div></article><article class="prod"><img loading="lazy" src="assets/author/water_tank.png" alt="Water tank, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Water tank</div><div class="dm">160 × 160 × 150 cm</div><div class="fn">IfcTank</div></div></article><article class="prod"><img loading="lazy" src="assets/author/ceiling_fan.png" alt="Ceiling fan, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Ceiling fan</div><div class="dm">120 × 120 × 45 cm</div><div class="fn">On the ceiling</div><div class="fn">IfcElectricAppliance</div></div></article><article class="prod"><img loading="lazy" src="assets/author/table.png" alt="Table, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Table</div><div class="dm">140 × 80 × 75 cm</div><div class="fn">IfcFurniture</div></div></article><article class="prod"><img loading="lazy" src="assets/author/chair.png" alt="Chair, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Chair</div><div class="dm">45 × 50 × 85 cm</div><div class="fn">IfcFurniture</div></div></article><article class="prod"><img loading="lazy" src="assets/author/sofa.png" alt="Sofa, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Sofa</div><div class="dm">200 × 90 × 80 cm</div><div class="fn">IfcFurniture</div></div></article><article class="prod"><img loading="lazy" src="assets/author/armchair.png" alt="Armchair, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Armchair</div><div class="dm">90 × 85 × 80 cm</div><div class="fn">IfcFurniture</div></div></article><article class="prod"><img loading="lazy" src="assets/author/screen.png" alt="TV / flat panel, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">TV / flat panel</div><div class="dm">125 × 5 × 72 cm</div><div class="fn">Mounted 100 cm above the floor</div><div class="fn">IfcAudioVisualAppliance</div></div></article><article class="prod"><img loading="lazy" src="assets/author/bookshelf.png" alt="Bookshelf / open shelving, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Bookshelf / open shelving</div><div class="dm">80 × 30 × 200 cm</div><div class="fn">IfcFurniture</div></div></article><article class="prod"><img loading="lazy" src="assets/author/sideboard.png" alt="Sideboard / low cabinet, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Sideboard / low cabinet</div><div class="dm">160 × 45 × 80 cm</div><div class="fn">IfcFurniture</div></div></article></div></div>
+<div class="cat" id="cat-bedroom"><h3>Bedroom</h3><p>5 object types</p><div class="grid"><article class="prod"><img loading="lazy" src="assets/author/closet_60.png" alt="Closet cabinet, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Closet cabinet</div><div class="dm">60 × 60 × 200 cm</div><div class="fn">IfcFurniture</div></div></article><article class="prod"><img loading="lazy" src="assets/author/bed_king.png" alt="Bed — king, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Bed — king</div><div class="dm">180 × 200 × 100 cm</div><div class="fn">IfcFurniture</div></div></article><article class="prod"><img loading="lazy" src="assets/author/bed_queen.png" alt="Bed — queen, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Bed — queen</div><div class="dm">160 × 200 × 100 cm</div><div class="fn">IfcFurniture</div></div></article><article class="prod"><img loading="lazy" src="assets/author/bed_single.png" alt="Bed — single, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Bed — single</div><div class="dm">90 × 200 × 100 cm</div><div class="fn">IfcFurniture</div></div></article><article class="prod"><img loading="lazy" src="assets/author/nightstand.png" alt="Nightstand, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Nightstand</div><div class="dm">45 × 40 × 55 cm</div><div class="fn">IfcFurniture</div></div></article></div></div>
+<div class="cat" id="cat-kitchen"><h3>Kitchen</h3><p>10 object types</p><div class="grid"><article class="prod"><img loading="lazy" src="assets/author/kitchen_base_60.png" alt="Base cabinet, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Base cabinet</div><div class="dm">60 × 60 × 90 cm</div><div class="fn">IfcFurniture</div></div></article><article class="prod"><img loading="lazy" src="assets/author/kitchen_high_60.png" alt="High cabinet, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">High cabinet</div><div class="dm">60 × 60 × 200 cm</div><div class="fn">IfcFurniture</div></div></article><article class="prod"><img loading="lazy" src="assets/author/kitchen_high_oven.png" alt="High cabinet + built-in oven, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">High cabinet + built-in oven</div><div class="dm">60 × 60 × 200 cm</div><div class="fn">IfcElectricAppliance</div></div></article><article class="prod"><img loading="lazy" src="assets/author/kitchen_high_fridge.png" alt="High cabinet + built-in fridge/freezer, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">High cabinet + built-in fridge/freezer</div><div class="dm">60 × 60 × 200 cm</div><div class="fn">IfcElectricAppliance</div></div></article><article class="prod"><img loading="lazy" src="assets/author/kitchen_wall_60.png" alt="Wall cabinet, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Wall cabinet</div><div class="dm">60 × 40 × 90 cm</div><div class="fn">Mounted 135 cm above the floor</div><div class="fn">IfcFurniture</div></div></article><article class="prod"><img loading="lazy" src="assets/author/kitchen_sink_60.png" alt="Sink cabinet + sink, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Sink cabinet + sink</div><div class="dm">60 × 60 × 90 cm</div><div class="fn">IfcSanitaryTerminal</div></div></article><article class="prod"><img loading="lazy" src="assets/author/oven_hob.png" alt="Oven with hob, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Oven with hob</div><div class="dm">60 × 60 × 90 cm</div><div class="fn">IfcElectricAppliance</div></div></article><article class="prod"><img loading="lazy" src="assets/author/fridge_60.png" alt="Fridge/freezer, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Fridge/freezer</div><div class="dm">60 × 65 × 180 cm</div><div class="fn">IfcElectricAppliance</div></div></article><article class="prod"><img loading="lazy" src="assets/author/dishwasher.png" alt="Dishwasher, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Dishwasher</div><div class="dm">60 × 60 × 85 cm</div><div class="fn">IfcElectricAppliance</div></div></article><article class="prod"><img loading="lazy" src="assets/author/cooker_hood.png" alt="Cooker hood / extractor, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Cooker hood / extractor</div><div class="dm">60 × 50 × 70 cm</div><div class="fn">Mounted 150 cm above the floor</div><div class="fn">IfcElectricAppliance</div></div></article></div></div>
+<div class="cat" id="cat-bathroom"><h3>Bathroom and laundry</h3><p>14 object types</p><div class="grid"><article class="prod"><img loading="lazy" src="assets/author/bath_sink_60.png" alt="Sink cabinet, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Sink cabinet</div><div class="dm">60 × 60 × 90 cm</div><div class="fn">IfcSanitaryTerminal</div></div></article><article class="prod"><img loading="lazy" src="assets/author/basin.png" alt="Sink (no cabinet), as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Sink (no cabinet)</div><div class="dm">55 × 42 × 85 cm</div><div class="fn">IfcSanitaryTerminal</div></div></article><article class="prod"><img loading="lazy" src="assets/author/toilet.png" alt="Toilet, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Toilet</div><div class="dm">40 × 70 × 80 cm</div><div class="fn">IfcSanitaryTerminal</div></div></article><article class="prod"><img loading="lazy" src="assets/author/shower.png" alt="Shower head, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Shower head</div><div class="dm">25 × 35 × 110 cm</div><div class="fn">Mounted 100 cm above the floor</div><div class="fn">IfcSanitaryTerminal</div></div></article><article class="prod"><img loading="lazy" src="assets/author/shower_cubicle.png" alt="Shower cubicle, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Shower cubicle</div><div class="dm">90 × 90 × 200 cm</div><div class="fn">IfcSanitaryTerminal</div></div></article><article class="prod"><img loading="lazy" src="assets/author/bidet.png" alt="Bidet, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Bidet</div><div class="dm">40 × 60 × 40 cm</div><div class="fn">IfcSanitaryTerminal</div></div></article><article class="prod"><img loading="lazy" src="assets/author/urinal.png" alt="Urinal, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Urinal</div><div class="dm">40 × 35 × 65 cm</div><div class="fn">Mounted 60 cm above the floor</div><div class="fn">IfcSanitaryTerminal</div></div></article><article class="prod"><img loading="lazy" src="assets/author/mirror.png" alt="Mirror, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Mirror</div><div class="dm">80 × 4 × 100 cm</div><div class="fn">Mounted 100 cm above the floor</div><div class="fn">IfcFurniture</div></div></article><article class="prod"><img loading="lazy" src="assets/author/towel_rail.png" alt="Towel rail, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Towel rail</div><div class="dm">60 × 9 × 6 cm</div><div class="fn">Mounted 110 cm above the floor</div><div class="fn">IfcFurniture</div></div></article><article class="prod"><img loading="lazy" src="assets/author/washing_machine.png" alt="Washing machine, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Washing machine</div><div class="dm">60 × 60 × 90 cm</div><div class="fn">IfcElectricAppliance</div></div></article><article class="prod"><img loading="lazy" src="assets/author/dryer.png" alt="Dryer, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Dryer</div><div class="dm">60 × 60 × 90 cm</div><div class="fn">IfcElectricAppliance</div></div></article><article class="prod"><img loading="lazy" src="assets/author/bathtub.png" alt="Bathtub / pool — rectangular, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Bathtub / pool — rectangular</div><div class="dm">150 × 70 × 80 cm</div><div class="fn">IfcSanitaryTerminal</div></div></article><article class="prod"><img loading="lazy" src="assets/author/tub_oval.png" alt="Bathtub / pool — oval, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Bathtub / pool — oval</div><div class="dm">190 × 190 × 70 cm</div><div class="fn">IfcSanitaryTerminal</div></div></article><article class="prod"><img loading="lazy" src="assets/author/sauna_heater.png" alt="Sauna heater, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Sauna heater</div><div class="dm">45 × 38 × 75 cm</div><div class="fn">IfcElectricAppliance</div></div></article></div></div>
+<div class="cat" id="cat-office"><h3>Office</h3><p>8 object types</p><div class="grid"><article class="prod"><img loading="lazy" src="assets/author/monitor.png" alt="Monitor (on a stand), as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Monitor (on a stand)</div><div class="dm">62 × 19 × 50 cm</div><div class="fn">IfcAudioVisualAppliance</div></div></article><article class="prod"><img loading="lazy" src="assets/author/desk.png" alt="Desk, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Desk</div><div class="dm">160 × 80 × 75 cm</div><div class="fn">IfcFurniture</div></div></article><article class="prod"><img loading="lazy" src="assets/author/office_chair.png" alt="Office chair, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Office chair</div><div class="dm">62 × 62 × 110 cm</div><div class="fn">IfcFurniture</div></div></article><article class="prod"><img loading="lazy" src="assets/author/reception_desk.png" alt="Reception desk, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Reception desk</div><div class="dm">240 × 80 × 110 cm</div><div class="fn">IfcFurniture</div></div></article><article class="prod"><img loading="lazy" src="assets/author/filing_cabinet.png" alt="Filing cabinet, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Filing cabinet</div><div class="dm">45 × 60 × 130 cm</div><div class="fn">IfcFurniture</div></div></article><article class="prod"><img loading="lazy" src="assets/author/whiteboard.png" alt="Whiteboard, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Whiteboard</div><div class="dm">180 × 6 × 120 cm</div><div class="fn">Mounted 100 cm above the floor</div><div class="fn">IfcFurniture</div></div></article><article class="prod"><img loading="lazy" src="assets/author/server_rack.png" alt="Server / IT rack, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Server / IT rack</div><div class="dm">60 × 100 × 200 cm</div><div class="fn">IfcCommunicationsAppliance</div></div></article><article class="prod"><img loading="lazy" src="assets/author/printer.png" alt="Printer / copier, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Printer / copier</div><div class="dm">60 × 60 × 110 cm</div><div class="fn">IfcElectricAppliance</div></div></article></div></div>
+<div class="cat" id="cat-gym"><h3>Gym</h3><p>4 object types</p><div class="grid"><article class="prod"><img loading="lazy" src="assets/author/gym_treadmill.png" alt="Treadmill, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Treadmill</div><div class="dm">90 × 205 × 145 cm</div><div class="fn">IfcElectricAppliance</div></div></article><article class="prod"><img loading="lazy" src="assets/author/gym_multi.png" alt="Multi-gym / cable machine, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Multi-gym / cable machine</div><div class="dm">150 × 130 × 215 cm</div><div class="fn">IfcFurniture</div></div></article><article class="prod"><img loading="lazy" src="assets/author/gym_bench.png" alt="Weight bench, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Weight bench</div><div class="dm">62 × 135 × 50 cm</div><div class="fn">IfcFurniture</div></div></article><article class="prod"><img loading="lazy" src="assets/author/gym_squat_rack.png" alt="Squat rack, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Squat rack</div><div class="dm">125 × 130 × 220 cm</div><div class="fn">IfcFurniture</div></div></article></div></div>
+<div class="cat" id="cat-mep"><h3>Lighting and building services</h3><p>23 object types</p><div class="grid"><article class="prod"><img loading="lazy" src="assets/author/water_in.png" alt="Water in, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Water in</div><div class="dm">10 × 10 × 15 cm</div><div class="fn">Mounted 50 cm above the floor</div><div class="fn">IfcValve</div></div></article><article class="prod"><img loading="lazy" src="assets/author/water_out.png" alt="Water out, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Water out</div><div class="dm">15 × 15 × 5 cm</div><div class="fn">IfcWasteTerminal</div></div></article><article class="prod"><img loading="lazy" src="assets/author/outlet.png" alt="Electrical outlet, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Electrical outlet</div><div class="dm">15 × 3 × 9 cm</div><div class="fn">Mounted 30 cm above the floor</div><div class="fn">IfcOutlet</div></div></article><article class="prod"><img loading="lazy" src="assets/author/light_switch.png" alt="Light switch, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Light switch</div><div class="dm">8 × 2 × 8 cm</div><div class="fn">Mounted 100 cm above the floor</div><div class="fn">IfcSwitchingDevice</div></div></article><article class="prod"><img loading="lazy" src="assets/author/spotlight.png" alt="Spotlight, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Spotlight</div><div class="dm">10 × 10 × 5 cm</div><div class="fn">On the ceiling</div><div class="fn">IfcLightFixture</div></div></article><article class="prod"><img loading="lazy" src="assets/author/ceiling_light.png" alt="Ceiling light, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Ceiling light</div><div class="dm">34 × 34 × 9 cm</div><div class="fn">On the ceiling</div><div class="fn">IfcLightFixture</div></div></article><article class="prod"><img loading="lazy" src="assets/author/pendant_light.png" alt="Pendant light, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Pendant light</div><div class="dm">30 × 30 × 90 cm</div><div class="fn">On the ceiling</div><div class="fn">IfcLightFixture</div></div></article><article class="prod"><img loading="lazy" src="assets/author/orb_light.png" alt="Orb light (tunable), as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Orb light (tunable)</div><div class="dm">20 × 20 × 24 cm</div><div class="fn">Mounted 200 cm above the floor</div><div class="fn">IfcLightFixture</div></div></article><article class="prod"><img loading="lazy" src="assets/author/wall_sconce.png" alt="Wall sconce, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Wall sconce</div><div class="dm">16 × 14 × 24 cm</div><div class="fn">Mounted 180 cm above the floor</div><div class="fn">IfcLightFixture</div></div></article><article class="prod"><img loading="lazy" src="assets/author/led_strip.png" alt="LED strip, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">LED strip</div><div class="dm">150 × 3 × 3 cm</div><div class="fn">On the ceiling</div><div class="fn">IfcLightFixture</div></div></article><article class="prod"><img loading="lazy" src="assets/author/vent_in.png" alt="Ventilation in, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Ventilation in</div><div class="dm">30 × 30 × 5 cm</div><div class="fn">On the ceiling</div><div class="fn">IfcAirTerminal</div></div></article><article class="prod"><img loading="lazy" src="assets/author/vent_out.png" alt="Ventilation out, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Ventilation out</div><div class="dm">30 × 30 × 5 cm</div><div class="fn">On the ceiling</div><div class="fn">IfcAirTerminal</div></div></article><article class="prod"><img loading="lazy" src="assets/author/radiator.png" alt="Radiator, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Radiator</div><div class="dm">100 × 10 × 50 cm</div><div class="fn">Mounted 15 cm above the floor</div><div class="fn">IfcSpaceHeater</div></div></article><article class="prod"><img loading="lazy" src="assets/author/cctv_camera.png" alt="Surveillance camera, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Surveillance camera</div><div class="dm">7 × 7 × 7 cm</div><div class="fn">On the ceiling</div><div class="fn">IfcAudioVisualAppliance</div></div></article><article class="prod"><img loading="lazy" src="assets/author/fire_alarm.png" alt="Fire alarm, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Fire alarm</div><div class="dm">12 × 12 × 5 cm</div><div class="fn">On the ceiling</div><div class="fn">IfcSensor</div></div></article><article class="prod"><img loading="lazy" src="assets/author/sprinkler.png" alt="Sprinkler head, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Sprinkler head</div><div class="dm">8 × 8 × 6 cm</div><div class="fn">On the ceiling</div><div class="fn">IfcFireSuppressionTerminal</div></div></article><article class="prod"><img loading="lazy" src="assets/author/exit_sign.png" alt="Exit sign / emergency light, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Exit sign / emergency light</div><div class="dm">35 × 7 × 15 cm</div><div class="fn">Mounted 220 cm above the floor</div><div class="fn">IfcLightFixture</div></div></article><article class="prod"><img loading="lazy" src="assets/author/fire_extinguisher.png" alt="Fire extinguisher, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Fire extinguisher</div><div class="dm">16 × 16 × 60 cm</div><div class="fn">Mounted 90 cm above the floor</div><div class="fn">IfcFireSuppressionTerminal</div></div></article><article class="prod"><img loading="lazy" src="assets/author/distribution_board.png" alt="Distribution board, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Distribution board</div><div class="dm">40 × 12 × 50 cm</div><div class="fn">Mounted 160 cm above the floor</div><div class="fn">IfcElectricDistributionBoard</div></div></article><article class="prod"><img loading="lazy" src="assets/author/thermostat.png" alt="Thermostat, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Thermostat</div><div class="dm">9 × 3 × 9 cm</div><div class="fn">Mounted 150 cm above the floor</div><div class="fn">IfcSensor</div></div></article><article class="prod"><img loading="lazy" src="assets/author/water_heater.png" alt="Water heater / boiler, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Water heater / boiler</div><div class="dm">50 × 50 × 130 cm</div><div class="fn">IfcElectricAppliance</div></div></article><article class="prod"><img loading="lazy" src="assets/author/roof_ladder.png" alt="Roof / cat ladder, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Roof / cat ladder</div><div class="dm">40 × 12 × 300 cm</div><div class="fn">IfcBuildingElementProxy</div></div></article><article class="prod"><img loading="lazy" src="assets/author/fall_anchor.png" alt="Fall-arrest anchor point, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Fall-arrest anchor point</div><div class="dm">10 × 10 × 10 cm</div><div class="fn">IfcBuildingElementProxy</div></div></article></div></div>
+<div class="cat" id="cat-exterior"><h3>Outdoor</h3><p>9 object types</p><div class="grid"><article class="prod"><img loading="lazy" src="assets/author/planter_box.png" alt="Planter box, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Planter box</div><div class="dm">80 × 40 × 45 cm</div><div class="fn">IfcFurniture</div></div></article><article class="prod"><img loading="lazy" src="assets/author/pool.png" alt="Swimming pool, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Swimming pool</div><div class="dm">600 × 300 × 140 cm</div><div class="fn">IfcBuildingElementProxy</div></div></article><article class="prod"><img loading="lazy" src="assets/author/pergola.png" alt="Pergola, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Pergola</div><div class="dm">300 × 300 × 240 cm</div><div class="fn">IfcBuildingElementProxy</div></div></article><article class="prod"><img loading="lazy" src="assets/author/fire_pit.png" alt="Fire pit, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Fire pit</div><div class="dm">100 × 100 × 40 cm</div><div class="fn">IfcBuildingElementProxy</div></div></article><article class="prod"><img loading="lazy" src="assets/author/bbq_grill.png" alt="BBQ / outdoor kitchen counter, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">BBQ / outdoor kitchen counter</div><div class="dm">120 × 60 × 100 cm</div><div class="fn">IfcFurniture</div></div></article><article class="prod"><img loading="lazy" src="assets/author/patio_table.png" alt="Patio table, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Patio table</div><div class="dm">120 × 120 × 75 cm</div><div class="fn">IfcFurniture</div></div></article><article class="prod"><img loading="lazy" src="assets/author/patio_chair.png" alt="Patio chair, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Patio chair</div><div class="dm">50 × 55 × 82 cm</div><div class="fn">IfcFurniture</div></div></article><article class="prod"><img loading="lazy" src="assets/author/umbrella.png" alt="Patio umbrella, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Patio umbrella</div><div class="dm">300 × 300 × 250 cm</div><div class="fn">IfcFurniture</div></div></article><article class="prod"><img loading="lazy" src="assets/author/mailbox.png" alt="Mailbox, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Mailbox</div><div class="dm">35 × 25 × 110 cm</div><div class="fn">IfcFurniture</div></div></article></div></div>
+<div class="cat" id="cat-planting"><h3>Planting</h3><p>15 object types</p><div class="grid"><article class="prod"><img loading="lazy" src="assets/author/tree.png" alt="Tree — deciduous (oak / maple / lime), as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Tree — deciduous (oak / maple / lime)</div><div class="dm">515 × 484 × 700 cm</div><div class="fn">IfcGeographicElement</div></div></article><article class="prod"><img loading="lazy" src="assets/author/tree_birch.png" alt="Tree — birch, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Tree — birch</div><div class="dm">319 × 290 × 701 cm</div><div class="fn">IfcGeographicElement</div></div></article><article class="prod"><img loading="lazy" src="assets/author/tree_conifer.png" alt="Tree — conifer (spruce / fir), as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Tree — conifer (spruce / fir)</div><div class="dm">393 × 379 × 720 cm</div><div class="fn">IfcGeographicElement</div></div></article><article class="prod"><img loading="lazy" src="assets/author/tree_palm.png" alt="Palm — tall (coconut), as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Palm — tall (coconut)</div><div class="dm">402 × 333 × 604 cm</div><div class="fn">IfcGeographicElement</div></div></article><article class="prod"><img loading="lazy" src="assets/author/palm_short.png" alt="Palm — short (fan / areca), as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Palm — short (fan / areca)</div><div class="dm">415 × 372 × 331 cm</div><div class="fn">IfcGeographicElement</div></div></article><article class="prod"><img loading="lazy" src="assets/author/tree_bigleaf.png" alt="Tree — big-leaf (banana), as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Tree — big-leaf (banana)</div><div class="dm">405 × 362 × 424 cm</div><div class="fn">IfcGeographicElement</div></div></article><article class="prod"><img loading="lazy" src="assets/author/tree_frangipani.png" alt="Tree — frangipani (white flowers), as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Tree — frangipani (white flowers)</div><div class="dm">322 × 288 × 343 cm</div><div class="fn">IfcGeographicElement</div></div></article><article class="prod"><img loading="lazy" src="assets/author/tree_round.png" alt="Tree — clipped round canopy, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Tree — clipped round canopy</div><div class="dm">154 × 159 × 332 cm</div><div class="fn">IfcGeographicElement</div></div></article><article class="prod"><img loading="lazy" src="assets/author/bamboo.png" alt="Bamboo clump, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Bamboo clump</div><div class="dm">114 × 117 × 446 cm</div><div class="fn">IfcGeographicElement</div></div></article><article class="prod"><img loading="lazy" src="assets/author/ground_bigleaf.png" alt="Ground plant — big-leaf (heliconia), as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Ground plant — big-leaf (heliconia)</div><div class="dm">103 × 123 × 141 cm</div><div class="fn">IfcGeographicElement</div></div></article><article class="prod"><img loading="lazy" src="assets/author/bush.png" alt="Shrub — deciduous, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Shrub — deciduous</div><div class="dm">150 × 127 × 116 cm</div><div class="fn">IfcGeographicElement</div></div></article><article class="prod"><img loading="lazy" src="assets/author/bush_flowering.png" alt="Shrub — flowering (bougainvillea), as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Shrub — flowering (bougainvillea)</div><div class="dm">119 × 115 × 107 cm</div><div class="fn">IfcGeographicElement</div></div></article><article class="prod"><img loading="lazy" src="assets/author/bush_flowering_large.png" alt="Shrub — flowering, large, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Shrub — flowering, large</div><div class="dm">156 × 135 × 132 cm</div><div class="fn">IfcGeographicElement</div></div></article><article class="prod"><img loading="lazy" src="assets/author/hedge_ball.png" alt="Hedge — clipped ball (box / ficus), as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Hedge — clipped ball (box / ficus)</div><div class="dm">90 × 86 × 89 cm</div><div class="fn">IfcGeographicElement</div></div></article><article class="prod"><img loading="lazy" src="assets/author/hedge_box.png" alt="Hedge — clipped block, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Hedge — clipped block</div><div class="dm">176 × 76 × 71 cm</div><div class="fn">IfcGeographicElement</div></div></article></div></div>
+<div class="cat" id="cat-circulation"><h3>Lifts</h3><p>2 object types</p><div class="grid"><article class="prod"><img loading="lazy" src="assets/author/lift_commercial.png" alt="Elevator — commercial, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Elevator — commercial</div><div class="dm">180 × 190 × 600 cm</div><div class="fn">IfcTransportElement</div></div></article><article class="prod"><img loading="lazy" src="assets/author/lift_panoramic.png" alt="Elevator — panoramic (glass), as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Elevator — panoramic (glass)</div><div class="dm">120 × 140 × 600 cm</div><div class="fn">IfcTransportElement</div></div></article></div></div>
+<div class="cat" id="cat-parking"><h3>Parking</h3><p>3 object types</p><div class="grid"><article class="prod"><img loading="lazy" src="assets/author/parking_bay.png" alt="Parking bay — standard (2.5 × 5.0 m), as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Parking bay — standard (2.5 × 5.0 m)</div><div class="dm">250 × 500 × 1 cm</div><div class="fn">IfcBuildingElementProxy</div></div></article><article class="prod"><img loading="lazy" src="assets/author/parking_bay_hcp.png" alt="Parking bay — accessible (2.5 m + 1.1 m aisle), as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Parking bay — accessible (2.5 m + 1.1 m aisle)</div><div class="dm">360 × 500 × 1 cm</div><div class="fn">IfcBuildingElementProxy</div></div></article><article class="prod"><img loading="lazy" src="assets/author/parking_mark_hcp.png" alt="Accessible parking mark, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Accessible parking mark</div><div class="dm">140 × 140 × 1 cm</div><div class="fn">IfcBuildingElementProxy</div></div></article></div></div>
+<div class="cat" id="cat-vehicle"><h3>Vehicles</h3><p>4 object types</p><div class="grid"><article class="prod"><img loading="lazy" src="assets/author/car_large.png" alt="Car — large (SUV / estate), as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Car — large (SUV / estate)</div><div class="dm">195 × 485 × 175 cm</div><div class="fn">IfcBuildingElementProxy</div></div></article><article class="prod"><img loading="lazy" src="assets/author/car_small.png" alt="Car — small (hatchback), as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Car — small (hatchback)</div><div class="dm">178 × 395 × 148 cm</div><div class="fn">IfcBuildingElementProxy</div></div></article><article class="prod"><img loading="lazy" src="assets/author/motorcycle.png" alt="Motorcycle, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Motorcycle</div><div class="dm">80 × 210 × 110 cm</div><div class="fn">IfcBuildingElementProxy</div></div></article><article class="prod"><img loading="lazy" src="assets/author/bicycle.png" alt="Bicycle, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Bicycle</div><div class="dm">55 × 175 × 105 cm</div><div class="fn">IfcBuildingElementProxy</div></div></article></div></div>
+<div class="cat" id="cat-context"><h3>Site context</h3><p>2 object types</p><div class="grid"><article class="prod"><img loading="lazy" src="assets/author/context_building.png" alt="Neighbouring building — flat roof, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Neighbouring building — flat roof</div><div class="dm">1200 × 1000 × 900 cm</div><div class="fn">IfcBuildingElementProxy</div></div></article><article class="prod"><img loading="lazy" src="assets/author/context_building_gable.png" alt="Neighbouring building — pitched roof, as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Neighbouring building — pitched roof</div><div class="dm">1200 × 900 × 1000 cm</div><div class="fn">IfcBuildingElementProxy</div></div></article></div></div>
+<div class="cat" id="cat-generic"><h3>Generic shapes</h3><p>2 object types</p><div class="grid"><article class="prod"><img loading="lazy" src="assets/author/generic_box.png" alt="Box (generic), as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Box (generic)</div><div class="dm">200 × 100 × 50 cm</div><div class="fn">IfcBuildingElementProxy</div></div></article><article class="prod"><img loading="lazy" src="assets/author/generic_cylinder.png" alt="Cylinder (generic), as drawn in BIM Author" width="240" height="240"><div class="bd"><div class="ty" style="font-weight:650">Cylinder (generic)</div><div class="dm">50 × 50 × 100 cm</div><div class="fn">IfcBuildingElementProxy</div></div></article></div></div>
+  </section>
+
+  <section id="ifc">
+    <h2>How objects export to IFC</h2>
+    <h3 class="sub">Every object is a proper IFC element</h3>
+    <p class="section-lede">When you export the model, each object is written as the IFC class
+    that fits it, not as an anonymous shape. A toilet is a sanitary terminal and a pendant is a
+    light fixture, so Revit, ArchiCAD and other IFC tools read them as what they are.</p>
+    <div class="table-wrap"><table class="data"><thead><tr><th scope="col">IFC class</th><th scope="col">Objects</th><th scope="col">For example</th></tr></thead><tbody><tr><th scope="row">IfcFurniture</th><td class="num">30</td><td>Table, Chair, Sofa, Armchair, Bookshelf / open shelving, and 25 more</td></tr>
+<tr><th scope="row">IfcBuildingElementProxy</th><td class="num">16</td><td>Box (generic), Cylinder (generic), Roof / cat ladder, Fall-arrest anchor point, Swimming pool, and 11 more</td></tr>
+<tr><th scope="row">IfcGeographicElement</th><td class="num">15</td><td>Tree — deciduous (oak / maple / lime), Tree — birch, Tree — conifer (spruce / fir), Palm — tall (coconut), Palm — short (fan / areca), and 10 more</td></tr>
+<tr><th scope="row">IfcElectricAppliance</th><td class="num">13</td><td>Ceiling fan, Printer / copier, Washing machine, Dryer, Sauna heater, and 8 more</td></tr>
+<tr><th scope="row">IfcSanitaryTerminal</th><td class="num">10</td><td>Sink cabinet, Sink (no cabinet), Toilet, Shower head, Shower cubicle, and 5 more</td></tr>
+<tr><th scope="row">IfcLightFixture</th><td class="num">7</td><td>Spotlight, Ceiling light, Pendant light, Orb light (tunable), Wall sconce, and 2 more</td></tr>
+<tr><th scope="row">IfcAudioVisualAppliance</th><td class="num">3</td><td>TV / flat panel, Monitor (on a stand), Surveillance camera</td></tr>
+<tr><th scope="row">IfcSpaceHeater</th><td class="num">2</td><td>Fireplace, Radiator</td></tr>
+<tr><th scope="row">IfcUnitaryEquipment</th><td class="num">2</td><td>Air conditioner (wall), Air conditioner (ceiling)</td></tr>
+<tr><th scope="row">IfcAirTerminal</th><td class="num">2</td><td>Ventilation in, Ventilation out</td></tr>
+<tr><th scope="row">IfcSensor</th><td class="num">2</td><td>Fire alarm, Thermostat</td></tr>
+<tr><th scope="row">IfcFireSuppressionTerminal</th><td class="num">2</td><td>Sprinkler head, Fire extinguisher</td></tr>
+<tr><th scope="row">IfcTransportElement</th><td class="num">2</td><td>Elevator — commercial, Elevator — panoramic (glass)</td></tr>
+<tr><th scope="row">IfcTank</th><td class="num">1</td><td>Water tank</td></tr>
+<tr><th scope="row">IfcCommunicationsAppliance</th><td class="num">1</td><td>Server / IT rack</td></tr>
+<tr><th scope="row">IfcValve</th><td class="num">1</td><td>Water in</td></tr>
+<tr><th scope="row">IfcWasteTerminal</th><td class="num">1</td><td>Water out</td></tr>
+<tr><th scope="row">IfcOutlet</th><td class="num">1</td><td>Electrical outlet</td></tr>
+<tr><th scope="row">IfcSwitchingDevice</th><td class="num">1</td><td>Light switch</td></tr>
+<tr><th scope="row">IfcElectricDistributionBoard</th><td class="num">1</td><td>Distribution board</td></tr></tbody></table></div>
+  </section>
+
+  <section id="grow">
+    <h2>Adding to the library</h2>
+    <h3 class="sub">This is the starting point</h3>
+    <p class="section-lede">What is on this page is where the library starts. It grows in two
+    ways, and you can drive both.</p>
+    <div class="two">
+      <div class="card">
+        <div class="glyph">By popular demand</div>
+        <h3>Ask for what you are missing</h3>
+        <p>A tile you specify on every job, a stone your clients ask for, an appliance the rooms
+        need. Tell us what you need. The materials and products that most people ask for go in
+        first.</p>
+      </div>
+      <div class="card">
+        <div class="glyph">Through partnerships</div>
+        <h3>If you make the products</h3>
+        <p>Build on top of Skanna. Your products go into the model at real dimensions with their
+        data, placed by hand or by AI. Your customers try them in their own building, not in a
+        showroom.</p>
+      </div>
+    </div>
+    <p class="note">We are talking to companies in these areas:</p>
+    <ul class="partners">
+      <li>Furniture and appliance brands</li>
+      <li>Materials and fittings suppliers</li>
+      <li>Custom furniture and joinery</li>
+      <li>Material calculation</li>
+      <li>Design-and-build and renovation firms</li>
+    </ul>
+    <div class="cta-row">
+      <a class="btn" href="mailto:anders@skanna.site?subject=Skanna%20partnership&amp;body=We%27d%20like%20to%20talk%20about%20a%20partnership.%0A%0ACompany%3A%0AWhat%20we%20do%3A%0AMarkets%3A%0AWhat%20we%27d%20want%20out%20of%20it%3A%0A">Talk partnerships</a>
+      <a class="btn-ghost" href="mailto:anders@skanna.site?subject=Library%20request&amp;body=The%20material%20or%20product%20we%20need%3A%0AWhere%20we%20would%20use%20it%3A%0AA%20link%20or%20product%20code%2C%20if%20you%20have%20one%3A%0A">Request a material or product</a>
+      <a class="btn-ghost" href="skanna-demo/">Open a finished building</a>
+    </div>
+    <p class="note">Or write to <span class="addr">anders@skanna.site</span>. Interest is high, so a
+    reply can take a few days.</p>
+  </section>
+
+  <footer>
+    <span>© 2026 Skanna OÜ · Registry code 17576052 · Jõe tn 3-313, 10151 Tallinn, Estonia</span>
+    <nav class="links">
+      <a href="/">Home</a>
+      <a href="why.html">Why</a>
+      <a href="capture-methods.html">Capture methods</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="mailto:anders@skanna.site">Support</a>
+    </nav>
+  </footer>
+</main>
+</body>
+</html>
