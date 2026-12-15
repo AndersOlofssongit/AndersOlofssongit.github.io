@@ -3,826 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Skanna · The browser-based BIM platform. Every building should have a digital twin.</title>
-<meta name="description" content="Skanna is a browser-based BIM platform. Model a building yourself, connect your own AI, or have it digitised for you, and get drawings, visuals and a digital twin that stay true for as long as the building stands.">
+<title>Skanna · Every building should have a digital twin</title>
+<meta name="description" content="Make a 3D copy of your building that you can measure, plan in and share with one link. Free for your own home. Draw it in Cadda in your browser, or scan it with the free iPhone app.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="alternate icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Skanna">
-<meta property="og:title" content="Skanna · The browser-based BIM platform. Every building should have a digital twin.">
-<meta property="og:description" content="Skanna is a browser-based BIM platform. Model a building yourself, connect your own AI, or have it digitised for you, and get drawings, visuals and a digital twin that stay true for as long as the building stands.">
+<meta property="og:title" content="Skanna · Every building should have a digital twin">
+<meta property="og:description" content="A 3D copy of your building that you can measure, plan in and share with one link. Free for your own home.">
 <meta property="og:image" content="https://skanna.site/assets/og-image.png">
 <meta property="og:url" content="https://skanna.site/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://skanna.site/assets/og-image.png">
-<style>
-  :root {
-    --bg: #0b0b12;
-    --bg2: #0a0a0f;
-    --panel: rgba(255,255,255,0.05);
-    --rule: rgba(255,255,255,0.10);
-    --text: #f2f2f7;
-    --muted: rgba(255,255,255,0.60);
-    --faint: rgba(255,255,255,0.38);
-    --accent: #a78bfa;
-    --accent-deep: #7c5cf0;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background:
-      linear-gradient(180deg, #12121d 0%, var(--bg) 40%, var(--bg2) 100%);
-    color: var(--text);
-    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-  /* Architect grid backdrop */
-  .grid-bg {
-    position: fixed; inset: 0; z-index: 0; pointer-events: none;
-    background-image:
-      linear-gradient(rgba(255,255,255,0.045) 0.5px, transparent 0.5px),
-      linear-gradient(90deg, rgba(255,255,255,0.045) 0.5px, transparent 0.5px);
-    background-size: 38px 38px;
-    mask-image: linear-gradient(180deg, rgba(0,0,0,0.9), rgba(0,0,0,0.25) 60%, transparent);
-    -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.9), rgba(0,0,0,0.25) 60%, transparent);
-  }
-  main { position: relative; z-index: 1; max-width: 1040px; margin: 0 auto; padding: 0 24px 64px; }
-
-  nav.top {
-    display: flex; align-items: center; gap: 12px;
-    padding: 28px 0 0;
-  }
-  nav.top .name { font-weight: 700; letter-spacing: 0.02em; }
-  nav.top .spacer { flex: 1; }
-  nav.top .links { display: flex; gap: 22px; font-size: 0.88em; }
-  nav.top .links a { color: var(--muted); white-space: nowrap; }
-  nav.top .links a:hover { color: var(--text); text-decoration: none; }
-  @media (max-width: 720px) { nav.top .links { display: none; } }
-
-  /* ── Hero ─────────────────────────────────────────────────── */
-  header.hero { padding: 40px 0 12px; }
-  .hero-grid {
-    display: grid; gap: 40px; align-items: center;
-    grid-template-columns: 1.02fr 1fr;
-  }
-  .hero .kicker {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.72em; font-weight: 700; letter-spacing: 0.16em;
-    text-transform: uppercase; color: var(--accent); margin-bottom: 18px;
-  }
-  .hero h1 {
-    font-size: clamp(1.95em, 3.7vw, 2.55em);
-    line-height: 1.08; margin: 0 0 18px; font-weight: 800; letter-spacing: -0.025em;
-    text-wrap: balance;
-  }
-  .hero h1 .dot { color: var(--accent); }
-  .hero p.lede {
-    margin: 0 0 28px; color: var(--muted); font-size: 1.06em; max-width: 46ch;
-  }
-  .hero p.lede strong { color: var(--text); font-weight: 600; }
-  .hero .cta-row { margin-bottom: 14px; }
-  .btn-ghost {
-    display: inline-block; padding: 12px 24px; border-radius: 999px;
-    font-weight: 650; font-size: 0.95em;
-    background: var(--panel); border: 1px solid var(--rule); color: var(--text);
-  }
-  .btn-ghost:hover { text-decoration: none; border-color: rgba(167,139,250,0.5); }
-  .hero .store-note { margin: 0; color: var(--faint); font-size: 0.86em; }
-  .hero .store-note strong { color: var(--muted); font-weight: 600; }
-
-  /* Hero media (video with image poster fallback) */
-  .hero-media { position: relative; }
-  .hero-media video, .hero-media img {
-    display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
-    object-fit: cover; background: rgba(255,255,255,0.03);
-  }
-  .hero-media .caption {
-    margin: 10px 2px 0; color: var(--faint); font-size: 0.8em;
-  }
-
-  /* Proof strip. The lead claim is a paragraph rather than a pillar, so it sits
-     in its own box above — inside the strip it would stretch all four cells to
-     its own height and leave the short ones mostly empty. */
-  .proof-lead {
-    margin: 40px 0 0; padding: 16px 18px;
-    background: #0d0d16;
-    border: 1px solid rgba(167,139,250,0.35); border-radius: 14px;
-    color: var(--muted); font-size: 0.86em; line-height: 1.5;
-  }
-  .proof-lead strong {
-    display: block; color: var(--text); font-weight: 650;
-    font-size: 1.05em; margin-bottom: 2px;
-  }
-  .proof {
-    display: grid; gap: 1px;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    margin: 40px 0 0;
-    background: var(--rule);
-    border: 1px solid var(--rule); border-radius: 14px; overflow: hidden;
-  }
-  .proof-lead + .proof { margin-top: 12px; }
-  .proof div {
-    background: #0d0d16; padding: 16px 18px;
-    color: var(--muted); font-size: 0.86em; line-height: 1.45;
-  }
-  .proof strong { display: block; color: var(--text); font-weight: 650; font-size: 1.05em; margin-bottom: 2px; }
-
-  @media (max-width: 860px) {
-    .hero-grid { grid-template-columns: 1fr; gap: 30px; }
-    .hero p.lede { max-width: none; }
-  }
-
-  /* ── Outputs: what comes out of the model ─────────────────── */
-  .outputs {
-    display: grid; gap: 16px;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  }
-  .output {
-    background: var(--panel); border: 1px solid var(--rule);
-    border-radius: 14px; overflow: hidden;
-    display: flex; flex-direction: column;
-  }
-  .output > img {
-    display: block; width: 100%; height: 170px; object-fit: cover;
-    border-bottom: 1px solid var(--rule);
-  }
-  .output .body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
-  .output .num {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.7em; font-weight: 700; letter-spacing: 0.14em;
-    color: var(--accent); margin-bottom: 8px;
-  }
-  .output h3 { margin: 0 0 8px; font-size: 1.08em; letter-spacing: -0.01em; }
-  .output p { margin: 0 0 14px; color: var(--muted); font-size: 0.91em; }
-  .output .go { margin-top: auto; font-size: 0.88em; font-weight: 600; }
-  /* The fourth output is the one the other three live inside, so it runs the
-     full width rather than sitting as an orphan in a three-up row. */
-  .output.wide { grid-column: 1 / -1; display: grid; grid-template-columns: 320px 1fr; }
-  .output.wide > img {
-    height: 100%; min-height: 200px;
-    border-bottom: 0; border-right: 1px solid var(--rule);
-  }
-  @media (max-width: 720px) {
-    .output.wide { grid-template-columns: 1fr; }
-    .output.wide > img {
-      height: 170px; min-height: 0;
-      border-right: 0; border-bottom: 1px solid var(--rule);
-    }
-  }
-
-  /* ── Process strip ────────────────────────────────────────── */
-  .process {
-    display: grid; gap: 14px;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    margin-top: 4px;
-  }
-  .step { position: relative; padding-top: 16px; border-top: 2px solid rgba(167,139,250,0.35); }
-  .step .n {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.7em; font-weight: 700; letter-spacing: 0.14em;
-    color: var(--accent); display: block; margin-bottom: 6px;
-  }
-  .step h3 { margin: 0 0 5px; font-size: 1em; }
-  .step p { margin: 0; color: var(--muted); font-size: 0.88em; }
-
-  /* ── ICP router ───────────────────────────────────────────── */
-  .router { display: grid; gap: 1px; background: var(--rule);
-    border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; }
-  .router a.row {
-    display: grid; grid-template-columns: 220px 1fr auto; gap: 20px; align-items: center;
-    background: #0d0d16; padding: 18px 22px; color: var(--text);
-  }
-  .router a.row:hover { background: rgba(167,139,250,0.07); text-decoration: none; }
-  .router .who { font-weight: 650; font-size: 0.96em; }
-  .router .what { color: var(--muted); font-size: 0.9em; }
-  .router .arrow { color: var(--accent); font-size: 0.9em; }
-  @media (max-width: 720px) {
-    .router a.row { grid-template-columns: 1fr; gap: 4px; }
-    .router .arrow { display: none; }
-  }
-
-  section { padding: 44px 0; border-top: 1px solid var(--rule); }
-  h2 {
-    font-size: 0.85em; font-weight: 700; letter-spacing: 0.18em;
-    text-transform: uppercase; color: var(--faint); margin: 0 0 14px;
-  }
-  .section-lede {
-    margin: 0 0 28px; color: var(--muted); font-size: 1em; max-width: 720px;
-  }
-  .section-lede strong { color: var(--text); }
-  .sub-head {
-    margin: 44px 0 12px; font-size: 1.12em; font-weight: 600; color: var(--text);
-    letter-spacing: -0.01em;
-  }
-  .sub-head + .section-lede { margin-bottom: 20px; }
-  .features {
-    display: grid; gap: 14px;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  }
-  .card {
-    background: var(--panel);
-    border: 1px solid var(--rule);
-    border-radius: 14px;
-    padding: 20px 22px;
-  }
-  /* Four failure cards want two clean rows, not three-plus-an-orphan. */
-  #why .features { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
-  .card h3 { margin: 0 0 6px; font-size: 1.02em; }
-  .card p { margin: 0; color: var(--muted); font-size: 0.92em; }
-  .card .glyph { color: var(--accent); font-size: 1.25em; margin-bottom: 10px; }
-
-  /* Skanna Web section */
-  .paths {
-    display: grid; gap: 14px;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    margin-bottom: 26px;
-  }
-  .path {
-    background: var(--panel);
-    border: 1px solid var(--rule);
-    border-radius: 14px;
-    padding: 22px 24px;
-  }
-  .path .kicker {
-    font-size: 0.72em; font-weight: 700; letter-spacing: 0.16em;
-    text-transform: uppercase; color: var(--accent); margin-bottom: 8px;
-  }
-  .path h3 { margin: 0 0 8px; font-size: 1.1em; }
-  .path p { margin: 0; color: var(--muted); font-size: 0.94em; }
-  .path.highlight { border-color: rgba(167,139,250,0.45); }
-  .web-tools {
-    display: grid; gap: 10px 22px;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    margin: 0 0 26px; padding: 0; list-style: none;
-    color: var(--muted); font-size: 0.94em;
-  }
-  .web-tools li { padding-left: 22px; position: relative; }
-  .web-tools li::before {
-    content: "◆"; position: absolute; left: 0; top: 1px;
-    color: var(--accent); font-size: 0.7em;
-  }
-  .web-tools li strong { color: var(--text); font-weight: 600; }
-  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-  .btn {
-    display: inline-block; padding: 12px 24px; border-radius: 999px;
-    font-weight: 650; font-size: 0.95em;
-    background: linear-gradient(180deg, var(--accent), var(--accent-deep));
-    color: #0b0b12; border: 1px solid rgba(255,255,255,0.18);
-  }
-  .btn:hover { text-decoration: none; filter: brightness(1.08); }
-
-  .offer .count .taken { display: block; font-size: 0.86em; color: var(--faint); font-weight: 400; letter-spacing: 0.04em; text-transform: none; margin-top: 4px; }
-  .cta-row .aside { color: var(--faint); font-size: 0.85em; }
-  .shot-grid {
-    margin-top: 28px;
-    display: grid; gap: 14px;
-    grid-template-columns: 1fr;
-  }
-  .shot-frame {
-    border: 1px solid var(--rule); border-radius: 14px; overflow: hidden;
-    background: rgba(255,255,255,0.03);
-  }
-  .shot-frame .chrome {
-    display: flex; align-items: center; gap: 6px;
-    padding: 10px 14px; border-bottom: 1px solid var(--rule);
-  }
-  .shot-frame .chrome i {
-    width: 9px; height: 9px; border-radius: 50%;
-    background: rgba(255,255,255,0.16); display: inline-block;
-  }
-  .shot-frame .chrome span {
-    margin-left: 10px; color: var(--faint); font-size: 0.75em;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  }
-  .shot-frame img, .shot-frame video { display: block; width: 100%; height: auto; }
-  .shot-wide { margin-top: 14px; }
-  .ifc-note {
-    margin: 22px 0 0; color: var(--muted); font-size: 0.96em;
-    max-width: 720px;
-  }
-
-  /* Phone screenshot strip */
-  .phone-strip {
-    margin-top: 26px;
-    display: grid; gap: 14px;
-    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  }
-  .phone-strip img {
-    width: 100%; height: auto; display: block;
-    border-radius: 14px; border: 1px solid var(--rule);
-  }
-
-  /* Pricing */
-  .tiers {
-    display: grid; gap: 14px;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  }
-  .tier {
-    background: var(--panel);
-    border: 1px solid var(--rule);
-    border-radius: 14px;
-    padding: 22px 24px;
-    display: flex; flex-direction: column;
-  }
-  .tier.highlight { border-color: rgba(167,139,250,0.45); }
-  .tier .kicker {
-    font-size: 0.72em; font-weight: 700; letter-spacing: 0.16em;
-    text-transform: uppercase; color: var(--accent); margin-bottom: 8px;
-  }
-  .tier h3 { margin: 0 0 8px; font-size: 1.1em; }
-  .tier p { margin: 0 0 12px; color: var(--muted); font-size: 0.92em; }
-  .tier ul {
-    margin: 0; padding-left: 18px;
-    color: var(--muted); font-size: 0.9em;
-  }
-  .tier li { margin: 5px 0; }
-  .tier h3 { font-size: 1.45em; letter-spacing: -0.02em; margin-bottom: 2px; }
-  .tier p.tier-alt { color: var(--faint); font-size: 0.86em; margin: 0 0 14px; }
-  .tier ul { margin-bottom: 20px; }
-  .tier .tier-act { margin-top: auto; }
-  .pricing-note strong { color: var(--muted); }
-  .pricing-note {
-    margin: 22px 0 0; color: var(--faint); font-size: 0.88em; max-width: 720px;
-  }
-
-  /* Learn section. Six modules, so three to a row rather than four and a
-     stranded pair. */
-  .scan-guide {
-    display: grid; gap: 14px;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  }
-  .scan-guide .card ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 0.92em; }
-  .scan-guide .card li { margin: 7px 0; }
-  .scan-guide .scan-photo { padding: 0; overflow: hidden; position: relative; min-height: 240px;
-    grid-column: 1 / -1; }
-  .scan-guide .scan-photo img {
-    position: absolute; inset: 0;
-    width: 100%; height: 100%; object-fit: cover; display: block;
-  }
-  .scan-tip {
-    margin-top: 14px;
-    background: var(--panel); border: 1px solid rgba(167,139,250,0.35);
-    border-radius: 14px; padding: 18px 22px;
-    color: var(--muted); font-size: 0.94em;
-  }
-  .scan-tip strong { color: var(--text); }
-  .course-list {
-    display: grid; gap: 10px 22px;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    margin: 18px 0 0; padding: 0; list-style: none;
-    color: var(--muted); font-size: 0.94em;
-  }
-  .course-list li { padding-left: 22px; position: relative; }
-  .course-list li::before {
-    content: "◆"; position: absolute; left: 0; top: 1px;
-    color: var(--accent); font-size: 0.7em;
-  }
-
-  .req-list, .contact-block { color: var(--muted); }
-  .req-list ul { margin: 0; padding-left: 20px; }
-  .req-list li { margin: 6px 0; }
-
-  /* ── Closing CTA ──────────────────────────────────────────── */
-  section#start { border-top: 1px solid var(--rule); padding-bottom: 8px; }
-  .closer-head { max-width: 720px; }
-  .closer-head h3 {
-    font-size: clamp(1.6em, 3vw, 2.15em); line-height: 1.12;
-    margin: 0 0 16px; font-weight: 800; letter-spacing: -0.022em;
-  }
-  .closer-head p { margin: 0 0 14px; color: var(--muted); font-size: 1.02em; }
-  .closer-head p strong { color: var(--text); font-weight: 600; }
-  .offer {
-    display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px;
-    margin: 26px 0 30px; padding: 18px 22px;
-    border: 1px solid rgba(167,139,250,0.45); border-radius: 14px;
-    background: rgba(167,139,250,0.09);
-  }
-  .offer .count {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.72em; font-weight: 700; letter-spacing: 0.14em;
-    text-transform: uppercase; color: var(--accent);
-  }
-  .offer .terms { color: var(--text); font-size: 1.02em; font-weight: 600; }
-  .offer .fine { color: var(--muted); font-size: 0.9em; }
-
-  .doors {
-    display: grid; gap: 16px;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  }
-  .door {
-    border: 1px solid var(--rule); border-radius: 14px;
-    padding: 24px 26px 26px; background: var(--panel);
-    display: flex; flex-direction: column;
-  }
-  .door.primary { border-color: rgba(167,139,250,0.45); background: rgba(167,139,250,0.05); }
-  /* A single door in its own row shouldn't stretch a form across the page. */
-  .door.solo { max-width: 620px; }
-  .door .for {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.7em; font-weight: 700; letter-spacing: 0.14em;
-    text-transform: uppercase; color: var(--accent); margin-bottom: 10px;
-  }
-  .door h4 { margin: 0 0 10px; font-size: 1.16em; letter-spacing: -0.01em; font-weight: 700; }
-  .door p { margin: 0 0 14px; color: var(--muted); font-size: 0.93em; }
-  .door ul {
-    margin: 0 0 20px; padding-left: 18px; color: var(--muted); font-size: 0.9em;
-  }
-  .door li { margin: 5px 0; }
-  .door .act { margin-top: auto; }
-  .door .after { margin: 12px 0 0; color: var(--faint); font-size: 0.83em; }
-
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  a.btn { color: #0b0b12; }
-
-  footer {
-    border-top: 1px solid var(--rule);
-    padding: 28px 0 0; margin-top: 24px;
-    display: flex; flex-wrap: wrap; gap: 8px 24px;
-    justify-content: space-between; align-items: center;
-    color: var(--faint); font-size: 0.85em;
-  }
-  footer nav.links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
-
-  /* ── The overview infographic ─────────────────────────────
-     Five stages across the top, one open panel underneath. The panel is a
-     sibling rather than a child of the stage so the row keeps its rhythm and
-     the detail is always read at full page width. */
-  .flow {
-    display: grid; gap: 10px;
-    grid-template-columns: repeat(5, 1fr);
-    align-items: stretch;
-  }
-  .stage {
-    position: relative; text-align: left; cursor: pointer;
-    font: inherit; color: var(--text);
-    background: var(--panel); border: 1px solid var(--rule);
-    border-radius: 14px; padding: 16px 16px 18px;
-    display: flex; flex-direction: column; gap: 6px;
-    transition: border-color 0.15s, background 0.15s;
-  }
-  .stage:hover { border-color: rgba(255,255,255,0.28); }
-  /* The open stage has to be unmistakable next to a hovered one, so it gets an
-     inset ring and a real background rather than just a warmer border. */
-  .stage[aria-expanded="true"] {
-    border-color: var(--accent);
-    background: rgba(167,139,250,0.16);
-    box-shadow: inset 0 0 0 1px rgba(167,139,250,0.55);
-  }
-  .stage[aria-expanded="true"] p { color: rgba(255,255,255,0.72); }
-  .stage .n {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.66em; font-weight: 700; letter-spacing: 0.14em;
-    color: var(--accent);
-  }
-  .stage h3 { margin: 0; font-size: 0.98em; letter-spacing: -0.01em; line-height: 1.25; }
-  .stage p { margin: 0; color: var(--muted); font-size: 0.83em; line-height: 1.45; }
-  .stage .more {
-    margin-top: auto; padding-top: 8px;
-    color: var(--faint); font-size: 0.74em; letter-spacing: 0.04em;
-  }
-  .stage[aria-expanded="true"] .more { color: var(--accent); }
-  /* The connector between stages. Hidden on the stacked layout. */
-  .stage + .stage::before {
-    content: ""; position: absolute; left: -8px; top: 50%;
-    width: 6px; height: 1px; background: rgba(167,139,250,0.4);
-  }
-  @media (max-width: 900px) {
-    .flow { grid-template-columns: 1fr 1fr; }
-    .stage + .stage::before { display: none; }
-  }
-  @media (max-width: 560px) { .flow { grid-template-columns: 1fr; } }
-
-  .flow-panel {
-    margin-top: 14px; padding: 24px 26px;
-    background: rgba(167,139,250,0.06);
-    border: 1px solid rgba(167,139,250,0.35); border-radius: 14px;
-  }
-  .flow-panel h4 {
-    margin: 0 0 10px; font-size: 1.12em; font-weight: 700; letter-spacing: -0.01em;
-  }
-  .flow-panel p { margin: 0 0 12px; color: var(--muted); font-size: 0.95em; max-width: 74ch; }
-  .flow-panel p:last-child { margin-bottom: 0; }
-  .flow-panel strong { color: var(--text); }
-  .flow-panel ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 0.93em; }
-  .flow-panel li { margin: 6px 0; }
-
-  /* Route chips inside stage 2 — each one swaps the detail below it. */
-  .routes { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 20px; }
-  .route-chip {
-    cursor: pointer; font: inherit; font-size: 0.86em; font-weight: 600;
-    padding: 8px 15px; border-radius: 999px;
-    background: rgba(255,255,255,0.04); border: 1px solid var(--rule);
-    color: var(--muted);
-  }
-  .route-chip:hover { border-color: rgba(167,139,250,0.5); color: var(--text); }
-  .route-chip[aria-selected="true"] {
-    background: linear-gradient(180deg, var(--accent), var(--accent-deep));
-    border-color: rgba(255,255,255,0.18); color: #0b0b12;
-  }
-  .route-detail { border-top: 1px solid rgba(167,139,250,0.25); padding-top: 18px; }
-  .route-detail .tag {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.68em; font-weight: 700; letter-spacing: 0.14em;
-    text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 8px;
-  }
-
-  /* ── Capability grid — short lines, videos land next to them ── */
-  .caps {
-    display: grid; gap: 12px;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  }
-  .cap {
-    background: var(--panel); border: 1px solid var(--rule);
-    border-radius: 12px; padding: 15px 17px;
-  }
-  .cap h4 { margin: 0 0 4px; font-size: 0.97em; font-weight: 650; }
-  .cap p { margin: 0; color: var(--muted); font-size: 0.86em; line-height: 1.45; }
-  .caps.tags { grid-template-columns: repeat(6, 1fr); gap: 8px; }
-  @media (max-width: 860px) { .caps.tags { grid-template-columns: repeat(3, 1fr); } }
-  @media (max-width: 520px) { .caps.tags { grid-template-columns: repeat(2, 1fr); } }
-  .caps.tags .cap { padding: 11px 15px; }
-  .caps.tags .cap h4 { margin: 0; font-size: 0.92em; }
-
-  /* ── Comparison table ─────────────────────────────────────── */
-  .compare-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 14px; }
-  table.compare {
-    width: 100%; min-width: 860px; border-collapse: collapse;
-    table-layout: fixed;
-    font-size: 0.88em; background: #0d0d16;
-  }
-  table.compare th, table.compare td {
-    padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--rule);
-    vertical-align: top;
-  }
-  table.compare thead th {
-    color: var(--faint); font-size: 0.86em; font-weight: 700;
-    letter-spacing: 0.1em; text-transform: uppercase;
-  }
-  table.compare thead th.us { color: var(--accent); }
-  table.compare tbody th {
-    font-weight: 600; color: var(--text); font-size: 1.0em;
-  }
-  /* Widths are set on the header row so the auto layout can't starve the first
-     two columns, which are the ones people actually read. */
-  table.compare thead th:first-child { width: 19%; }
-  table.compare thead th.us { width: 25%; }
-  table.compare thead th:nth-child(n+3) { width: 18.6%; }
-  table.compare td { color: var(--muted); }
-  table.compare td.us { background: rgba(167,139,250,0.07); color: var(--text); }
-  table.compare tbody tr:last-child th, table.compare tbody tr:last-child td { border-bottom: 0; }
-  .mark { font-weight: 700; margin-right: 6px; }
-  .mark.y { color: #7ee0a8; }
-  .mark.p { color: #e8c46a; }
-  .mark.n { color: rgba(255,255,255,0.34); }
-
-  /* ── Independence / team ─────────────────────────────── */
-  .stat-row {
-    display: grid; gap: 1px; background: var(--rule);
-    border: 1px solid var(--rule); border-radius: 14px; overflow: hidden;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    margin-top: 4px;
-  }
-  .stat-row div { background: #0d0d16; padding: 18px 20px; }
-  .stat-row .big {
-    display: block; font-size: 1.5em; font-weight: 800; letter-spacing: -0.02em;
-    color: var(--text); margin-bottom: 2px;
-  }
-  .stat-row span.lbl { color: var(--muted); font-size: 0.86em; line-height: 1.45; display: block; }
-
-  /* ── In use today — real jobs, what each started from ───── */
-  .live-grid {
-    display: grid; gap: 14px; margin-top: 8px;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  }
-  .live {
-    background: var(--panel); border: 1px solid var(--rule);
-    border-radius: 14px; padding: 20px 22px 22px;
-    display: flex; flex-direction: column;
-  }
-  .live.wide { grid-column: 1 / -1; padding: 0; overflow: hidden; }
-  .live .kicker {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.7em; font-weight: 700; letter-spacing: 0.14em;
-    text-transform: uppercase; color: var(--accent); margin-bottom: 8px;
-  }
-  .live h3 { margin: 0 0 8px; font-size: 1.08em; letter-spacing: -0.01em; }
-  .live p { margin: 0 0 14px; color: var(--muted); font-size: 0.92em; }
-  .live-media {
-    display: grid; gap: 2px; background: var(--rule);
-    grid-template-columns: 1.15fr 1fr 1fr;
-  }
-  .live-media figure { margin: 0; position: relative; background: #0d0d16; }
-  .live-media img, .live-media video {
-    display: block; width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover;
-  }
-  .live-media figcaption {
-    position: absolute; left: 10px; bottom: 10px;
-    padding: 3px 9px; border-radius: 99px; font-size: 0.74em; font-weight: 600;
-    background: rgba(11,11,18,0.72); color: var(--text);
-  }
-  .live-body { padding: 22px 24px 24px; }
-  .live-body p { max-width: 78ch; }
-  .live-io {
-    margin: auto 0 0; display: grid; grid-template-columns: max-content 1fr;
-    gap: 4px 14px; font-size: 0.86em;
-    border-top: 1px solid var(--rule); padding-top: 12px;
-  }
-  .live-io dt { color: var(--faint); }
-  .live-io dd { margin: 0; color: var(--text); }
-  @media (max-width: 720px) {
-    .live-media { grid-template-columns: 1fr 1fr; }
-    .live-media figure:first-child { grid-column: 1 / -1; }
-  }
-
-  /* ── Requirements — one card per app, drawn background on the right ── */
-  .req-cards { display: grid; gap: 14px; }
-  .req-card {
-    min-height: 290px; display: flex; align-items: center;
-    border: 1px solid var(--rule); border-radius: 14px; overflow: hidden;
-    background-color: #0d0d16; background-repeat: no-repeat;
-  }
-  .req-web {
-    background-image: linear-gradient(90deg, #0d0d16 36%, rgba(13,13,22,0.6) 52%, rgba(13,13,22,0) 70%),
-      url(assets/req-browsers.svg);
-    background-size: auto, auto 112%; background-position: 0 0, right -20px center;
-  }
-  .req-ios {
-    background-image: linear-gradient(90deg, #0d0d16 36%, rgba(13,13,22,0) 43%),
-      url(assets/req-lidar-cameras.svg);
-    background-size: auto, auto 92%; background-position: 0 0, right 10px center;
-  }
-  .req-text { max-width: 390px; padding: 26px 28px; color: var(--muted); font-size: 0.95em; }
-  .req-text strong { display: block; color: var(--text); font-size: 1.15em; margin-bottom: 6px; }
-  @media (max-width: 720px) {
-    .req-card { display: block; min-height: 0; padding-top: 190px; }
-    .req-web, .req-ios { background-size: auto, 100% auto; }
-    .req-web { background-image: linear-gradient(0deg, #0d0d16 32%, rgba(13,13,22,0) 62%), url(assets/req-browsers.svg);
-      background-position: 0 0, center -10px; }
-    .req-ios { background-image: linear-gradient(0deg, #0d0d16 32%, rgba(13,13,22,0) 62%), url(assets/req-lidar-cameras.svg);
-      background-position: 0 0, center 6px; }
-    .req-text { padding: 0 20px 22px; }
-  }
-
-  .door code {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.95em;
-    color: var(--muted); word-break: break-all;
-  }
-
-  /* ── Start here — the other ways in, under the price cards ── */
-  .start-also {
-    display: grid; gap: 12px; margin-top: 14px;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  }
-  .start-also a {
-    display: block; color: var(--muted); font-size: 0.88em; line-height: 1.45;
-    background: var(--panel); border: 1px solid var(--rule);
-    border-radius: 12px; padding: 14px 16px;
-  }
-  .start-also a:hover { text-decoration: none; border-color: rgba(167,139,250,0.45); }
-  .start-also .k {
-    display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.78em; font-weight: 700; letter-spacing: 0.12em;
-    text-transform: uppercase; color: var(--accent); margin-bottom: 4px;
-  }
-  .start-also strong { display: block; color: var(--text); font-size: 1.05em; margin-bottom: 2px; }
-
-  /* ── Start free: the two free tools side by side, then "use what you have" ── */
-  .free-two {
-    display: grid; gap: 14px;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  }
-  .free-card { padding: 26px 28px; }
-  .free-card h3 { font-size: 1.4em; line-height: 1.2; margin: 0 0 12px; }
-  .free-card p { font-size: 0.98em; }
-  .free-card p.free-time { color: var(--muted); }
-  .free-card p.free-time strong { color: var(--text); }
-  .free-card ul { color: var(--muted); font-size: 0.95em; }
-  .free-card .tier-act .ifc-note { margin: 6px 0 0; }
-  .free-app-head { display: flex; gap: 16px; align-items: center; margin-bottom: 12px; }
-  .free-app-head .app-icon { width: 64px; height: 64px; flex: none; }
-  .free-app-head h3 { margin: 0; }
-  section#capture { padding-top: 34px; }
-  .ways {
-    display: grid; gap: 12px;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  }
-  .way {
-    color: var(--muted); font-size: 0.92em; line-height: 1.5;
-    background: var(--panel); border: 1px solid var(--rule);
-    border-radius: 12px; padding: 16px 18px;
-  }
-  .way.best { border-color: rgba(167,139,250,0.45); background: rgba(167,139,250,0.07); }
-  .way .k {
-    display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.74em; font-weight: 700; letter-spacing: 0.12em;
-    text-transform: uppercase; color: var(--accent); margin-bottom: 6px;
-  }
-  .way strong { display: block; color: var(--text); font-size: 1.08em; margin-bottom: 4px; }
-  @media (max-width: 560px) { .free-card { padding: 20px 20px; } .free-card h3 { font-size: 1.25em; } }
-
-  /* ── iOS app, optional — icon, copy and Apple's own badge ─── */
-  .app-row { display: grid; grid-template-columns: 96px 1fr; gap: 24px; align-items: start; }
-  .app-icon { width: 96px; height: 96px; border-radius: 22.37%; display: block;
-    box-shadow: 0 0 0 1px rgba(255,255,255,0.08); }
-  .app-row h3 { margin: 0 0 8px; font-size: 1.15em; letter-spacing: -0.01em; }
-  .app-badge { display: inline-block; margin: 4px 0 6px; }
-  .app-badge img { display: block; height: 50px; width: auto; }
-  @media (max-width: 560px) {
-    .app-row { grid-template-columns: 1fr; gap: 14px; }
-    .app-icon { width: 72px; height: 72px; }
-  }
-  footer .legal { flex-basis: 100%; font-size: 0.86em; }
-
-  /* ── How it compares — one collapsible row per kind of tool ── */
-  .cmp summary {
-    display: grid; grid-template-columns: 220px 1fr auto; gap: 20px; align-items: center;
-    background: #0d0d16; padding: 18px 22px; color: var(--text);
-    cursor: pointer; list-style: none;
-  }
-  .cmp summary::-webkit-details-marker { display: none; }
-  .cmp summary:hover { background: rgba(167,139,250,0.07); }
-  .cmp summary .arrow::after { content: ' ▾'; }
-  .cmp[open] summary .arrow::after { content: ' ▴'; }
-  .cmp-grid { background: #0d0d16; padding: 4px 22px 18px; font-size: 0.88em; }
-  .cmp-row {
-    display: grid; grid-template-columns: 220px 1fr 1fr; gap: 20px;
-    padding: 9px 0; border-top: 1px solid var(--rule); color: var(--muted);
-  }
-  .cmp-row .cap-name { color: var(--text); font-weight: 600; }
-  .cmp-row .us { color: var(--text); }
-  .cmp-head { border-top: 0; color: var(--faint); font-size: 0.86em;
-    font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
-  .cmp-head .us { color: var(--accent); }
-  @media (max-width: 720px) {
-    .cmp summary { grid-template-columns: 1fr; gap: 4px; }
-    .cmp-row { grid-template-columns: 1fr 1fr; gap: 4px 14px; }
-    .cmp-row .cap-name { grid-column: 1 / -1; }
-    .cmp-head span:first-child { display: none; }
-  }
-
-  /* ── Screenshots with a small label under each ─────────────── */
-  .shot-fig { margin: 0 0 22px; }
-  .shot-cap { margin: 8px 2px 0; color: var(--faint); font-size: 0.84em; }
-  .shot-cap strong { color: var(--muted); font-weight: 600; }
-  /* A full app screenshot shows whole, not cropped to fill the slot. */
-  .live-media img.fit-whole { object-fit: contain; background: #16161b; }
-  /* The many uses of one model, under the development card's text. */
-  .live-uses {
-    list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 12px 20px;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  }
-  .live-uses li {
-    color: var(--muted); font-size: 0.88em; line-height: 1.45;
-    border-left: 2px solid rgba(167,139,250,0.45); padding-left: 12px;
-  }
-  .live-uses strong { display: block; color: var(--text); font-weight: 600; margin-bottom: 2px; }
-  /* "The drawings" cycles through a set of sheets, each shown whole. */
-  .live-media figure.reel img { position: absolute; inset: 0; opacity: 0; animation: reel 16s infinite; }
-  .live-media figure.reel img:first-child { position: relative; }
-  .live-media figure.reel img:nth-child(2) { animation-delay: 4s; }
-  .live-media figure.reel img:nth-child(3) { animation-delay: 8s; }
-  .live-media figure.reel img:nth-child(4) { animation-delay: 12s; }
-  .live-media figure.reel img.paper { background: #ffffff; }
-  @keyframes reel { 0% { opacity: 0; } 5% { opacity: 1; } 25% { opacity: 1; } 30% { opacity: 0; } 100% { opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) {
-    .live-media figure.reel img { animation: none; }
-    .live-media figure.reel img:first-child { opacity: 1; }
-  }
-  /* ── Hero background video — full width, behind the nav and the hero text ── */
-  .hero-bg {
-    position: absolute; top: 0; left: 0; right: 0; z-index: 0;
-    height: min(100vh, 860px); min-height: 640px; overflow: hidden; pointer-events: none;
-  }
-  .hero-bg video { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .hero-bg::after {
-    content: ""; position: absolute; inset: 0;
-    background:
-      linear-gradient(90deg, rgba(11,11,18,0.94) 0%, rgba(11,11,18,0.82) 34%, rgba(11,11,18,0.35) 66%, rgba(11,11,18,0.30) 100%),
-      linear-gradient(180deg, rgba(11,11,18,0.55) 0%, rgba(11,11,18,0) 22%, rgba(11,11,18,0) 62%, #0b0b12 100%);
-  }
-  .hero-grid { grid-template-columns: minmax(0, 640px); min-height: 520px; }
-  @media (max-width: 720px) {
-    .hero-bg { height: 100vh; min-height: 560px; }
-    .hero-bg::after {
-      background: linear-gradient(180deg, rgba(11,11,18,0.72) 0%, rgba(11,11,18,0.82) 60%, #0b0b12 100%);
-    }
-    .hero-grid { min-height: 0; }
-  }
-  /* One slot for the drawings and the twin: a phone recording, shown as the phone screen it is. */
-  .live-media.two { grid-template-columns: 1fr 1.333fr; }
-  .live-media figure.screen video { aspect-ratio: 16 / 9; object-fit: cover; }
-  .live-media figure.phone { display: flex; justify-content: center; background: #0d0d16; }
-  .live-media figure.phone video {
-    position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%);
-    width: auto; height: 100%; aspect-ratio: auto; object-fit: contain;
-  }
-  @media (max-width: 720px) {
-    .live-media.two { grid-template-columns: 1fr; }
-    .live-media.two figure.phone { aspect-ratio: 4 / 5; }
-  }
-</style>
+<link rel="stylesheet" href="assets/site.css?v=1">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -832,775 +26,257 @@
   "url": "https://skanna.site",
   "logo": "https://skanna.site/apple-touch-icon.png",
   "email": "anders@skanna.site",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Jõe tn 3-313",
-    "postalCode": "10151",
-    "addressLocality": "Tallinn",
-    "addressCountry": "EE"
-  },
+  "address": { "@type": "PostalAddress", "streetAddress": "Jõe tn 3-313", "postalCode": "10151", "addressLocality": "Tallinn", "addressCountry": "EE" },
   "sameAs": [
     "https://www.linkedin.com/company/skannabim/",
     "https://www.instagram.com/skannabim/",
     "https://x.com/skannabim",
     "https://www.tiktok.com/@skannabim",
     "https://www.facebook.com/SkannaBIM",
-    "https://www.youtube.com/@SkannaBIM"
+    "https://www.youtube.com/@SkannaBIM",
+    "https://www.youtube.com/@LiDAR3D"
   ]
 }
 </script>
 </head>
 <body>
-<div class="grid-bg"></div>
-<div class="hero-bg" aria-hidden="true">
-  <video autoplay muted loop playsinline preload="auto" poster="assets/hero-bg-poster.jpg?v=5">
-    <source src="assets/hero-bg.mp4?v=5" type="video/mp4">
-  </video>
-</div>
-<main>
-  <nav class="top">
-    <svg width="26" height="26" viewBox="0 0 100 100" fill="none" aria-hidden="true">
-      <path d="M50 2 L98 40 L50 98 L2 40 Z" stroke="#f2f2f7" stroke-width="4.5"/>
-      <path d="M50 2 L26 40 M50 2 L74 40 M26 40 L74 40 M26 40 L50 98 M74 40 L50 98 M2 40 L26 40 M74 40 L98 40"
-            stroke="#f2f2f7" stroke-opacity="0.55" stroke-width="3"/>
-    </svg>
-    <span class="name">Skanna</span>
-    <span class="spacer"></span>
-    <nav class="links">
-      <a href="#start">Start free</a>
-      <a href="#web">BIM Author</a>
-      <a href="#companies">Companies</a>
-      <a href="#ai">Your AI</a>
-      <a href="#how">How it works</a>
-      <a href="#twin">The twin</a>
-      <a href="#live">In use</a>
-      <a href="#access">Get access</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Skanna home">
+      <svg width="24" height="24" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+        <path d="M50 2 L98 40 L50 98 L2 40 Z" stroke="#f2f2f7" stroke-width="5"/>
+        <path d="M50 2 L26 40 M50 2 L74 40 M26 40 L74 40 M26 40 L50 98 M74 40 L50 98 M2 40 L26 40 M74 40 L98 40" stroke="#f2f2f7" stroke-opacity="0.55" stroke-width="3.2"/>
+      </svg>
+      Skanna
+    </a>
+    <nav>
+      <a class="hide-sm" href="#how">How it works</a>
+      <a class="hide-sm" href="#prices">Prices</a>
+      <a href="learn/">Learn</a>
+      <a class="btn-sm" href="https://app.skanna.site/?signup">Start free</a>
     </nav>
-  </nav>
+  </div>
+</header>
 
-  <header class="hero">
-    <div class="hero-grid">
-      <div>
-        <div class="kicker">Free for your own home</div>
-        <h1>Start the digital twin of your house today<span class="dot">.</span></h1>
-        <p class="lede">Every building should have one. Yours can start tonight, in your
-        browser. <strong>Two free tools:</strong> BIM Author to build the model, and an iPhone
-        app to scan it if you have LiDAR.</p>
-        <div class="cta-row">
-          <a class="btn" href="#start">Start with your house</a>
-          <a class="btn-ghost" href="skanna-demo/">Open a finished building</a>
-        </div>
-        <p class="store-note">Free for private people. Working for clients?
-        <a href="#companies">Skanna for companies</a>.</p>
-      </div>
+<main>
+
+  <div class="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <video muted loop playsinline autoplay preload="metadata" poster="assets/hero-bg-poster.jpg?v=5"><source src="assets/hero-bg.mp4?v=5" type="video/mp4"></video>
     </div>
-  </header>
-
-  <section id="start">
-    <h2>Two free tools. Use one or both.</h2>
-    <div class="free-two">
-      <div class="tier highlight free-card">
-        <div class="kicker">1 · BIM Author · in your browser</div>
-        <h3>Anyone can start with their house today</h3>
-        <p>Sign up, add your address and start drawing. Nothing to install, and you don't
-        need to know CAD.</p>
-        <p class="free-time"><strong>Give it a little time.</strong> Most people get going in
-        an evening. Getting the whole house right takes a few more.</p>
-        <ul>
-          <li>One home free: model, drawings, 3D and IFC</li>
-          <li>Another address: <strong>€49 once</strong></li>
-          <li>Share it as a live twin: <strong>€9 a month</strong></li>
-        </ul>
-        <div class="tier-act"><a class="btn" href="https://app.skanna.site/?signup">Start free</a></div>
+    <div class="wrap">
+      <div class="kicker">Free for your own home</div>
+      <h1>Every building should have a digital twin<span class="dot">.</span></h1>
+      <p class="lede">A 3D copy of your house that you can measure, plan in and share with
+      one link. <strong>Make yours for free, in your browser.</strong></p>
+      <div class="cta-row">
+        <a class="btn" href="https://app.skanna.site/?signup">Start free</a>
+        <a class="btn-ghost" href="skanna-demo/">See a finished house</a>
       </div>
+      <p class="note">Nothing to install. Works on any computer. No credit card.</p>
+    </div>
+  </div>
 
-      <div class="tier free-card" id="app">
-        <div class="kicker">2 · Skanna Site Capture · iOS app</div>
-        <div class="free-app-head">
-          <img class="app-icon" src="assets/app-icon.png" width="64" height="64" alt="The Skanna Site Capture app icon">
-          <h3>iPhone or iPad with LiDAR? Use the app.</h3>
-        </div>
-        <p>Walk through your house and scan it. Geometry, photos, 360° panoramas and notes,
-        true to scale. Then open the scan in BIM Author and trace it.</p>
-        <p class="free-time"><strong>A separate app.</strong> Free, no account, and
-        completely private. BIM Author works without it.</p>
-        <div class="tier-act">
-          <a class="app-badge" href="https://apps.apple.com/app/id6789603042"><img src="assets/app-store-badge.svg" width="150" height="50" alt="Download on the App Store"></a>
-          <p class="ifc-note">Needs LiDAR: iPhone&nbsp;12&nbsp;Pro or a later Pro, or
-          iPad&nbsp;Pro 2020 or later. <a href="privacy.html">Privacy policy</a>.</p>
-        </div>
+  <section id="watch">
+    <div class="wrap watch">
+      <!-- SLOT: Anders on camera, a 60-second intro. When it is on YouTube, put its id in data-id. -->
+      <button class="yt" data-id="t-Hw5D4omU8" aria-label="Play: from a 2D plan or a 3D scan to a digital twin in 90 seconds">
+        <span class="play"></span><span class="yt-len">1:28</span>
+        <span class="yt-title">From a plan or a scan to a digital twin, in 90 seconds</span>
+      </button>
+      <div class="side">
+        <div class="kicker">See it first</div>
+        <h2>See it in 90 seconds.</h2>
+        <p style="margin-top:14px">A new way to digitise buildings. Fully independent of legacy
+        CAD. Built by people with years on site in reality capture, CAD and construction.</p>
+        <p><a href="learn/videos.html">More videos →</a></p>
       </div>
     </div>
   </section>
-
-  <section id="capture">
-    <h2>No LiDAR? Use what you have.</h2>
-    <p class="section-lede">You don't need a scanner to start. Pick whatever is easiest for
-    you. You can always add a scan later.</p>
-    <div class="ways">
-      <div class="way best">
-        <span class="k">Best</span>
-        <strong>Ask someone to scan it</strong>
-        Know someone with a Pro iPhone or iPad? They scan your house with the free app and send
-        you the files. You open them in BIM Author.
-      </div>
-      <div class="way">
-        <span class="k">Plans</span>
-        <strong>Use your drawings</strong>
-        Old floor plans, the permit set or a PDF from the architect. Put them under the model
-        and trace over them.
-      </div>
-      <div class="way">
-        <span class="k">Phone</span>
-        <strong>Photos and a sketch</strong>
-        Take pictures, sketch the rooms on your phone and measure with a tape. Even a photo of
-        a paper plan works.
-      </div>
-    </div>
-  </section>
-
-  <section id="web">
-    <h2>Skanna Web · BIM Author</h2>
-    <p class="section-lede">The BIM platform itself, <strong>entirely in the browser</strong>. Your
-    AI can use it through the <a href="#ai">MCP connector</a>, and so can you by hand. Trace a
-    scan, a CAD file or an old floor plan, or draw from nothing. <strong>Most people are
-    productive in it in a day.</strong></p>
-    <figure class="shot-fig">
-      <div class="shot-frame">
-        <div class="chrome"><i></i><i></i><i></i><span>Skanna Web · BIM Author</span></div>
-        <video muted loop playsinline preload="none" data-autoplay width="1280" height="720" poster="assets/bim-author-hdc-poster.jpg" aria-label="Skanna Web BIM Author: a sports centre's LiDAR scan and its old floor plan lined up and traced, then its drawing sheet with the room schedule, then the finished 3D model"><source src="assets/bim-author-hdc.mp4" type="video/mp4"></video>
-      </div>
-      <figcaption class="shot-cap"><strong>Based on scans:</strong> a sports centre, from LiDAR scans to a drawing set and a 3D model.</figcaption>
-    </figure>
-    <figure class="shot-fig">
-      <div class="shot-frame">
-        <div class="chrome"><i></i><i></i><i></i><span>Skanna Web · BIM Author</span></div>
-        <img src="assets/bim-author-plans.jpg" width="1800" height="947" alt="Skanna Web BIM Author: a villa traced over the architect's layout drawing, with the 3D model on the left, the plan with walls, rooms, furniture and the pool over the drawing in the middle, and the storey and backdrop settings on the right" loading="lazy">
-      </div>
-      <figcaption class="shot-cap"><strong>Based on plans:</strong> a villa traced over the architect's layout drawing.</figcaption>
-    </figure>
-    <p class="ifc-note">Out in open formats: <strong>IFC, GLB, DXF, SVG and PDF</strong>.
-    Nothing is trapped.</p>
-  </section>
-
-  <section id="companies">
-    <h2>For companies</h2>
-    <p class="section-lede"><strong>Free is for private people and their own homes.</strong>
-    Firms doing work for clients pay per seat, and get the full platform.</p>
-
-    <div class="tiers">
-      <div class="tier highlight">
-        <div class="kicker">Company</div>
-        <h3>€99 per seat a month</h3>
-        <p class="tier-alt">or €990 per seat a year</p>
-        <p>For firms doing on-site work and drawings for their clients.</p>
-        <ul>
-          <li>Unlimited sites, every twin included</li>
-          <li>Skanna Engineering (beta): take-off, loads, services and detail sheets</li>
-          <li>Invite your colleagues to your seats</li>
-          <li>Hosting: 50 GB of sites and 100 GB of twin viewing per seat a month</li>
-        </ul>
-        <div class="tier-act"><a class="btn" href="https://app.skanna.site/?signup">Start now</a></div>
-      </div>
-      <div class="tier">
-        <div class="kicker">Implementation</div>
-        <h3>Quoted per project</h3>
-        <p class="tier-alt">implementation and integration, as a service</p>
-        <p>We help you digitise your buildings, your systems and the way you work, and
-        connect Skanna to what you already run.</p>
-        <ul>
-          <li>Your buildings modelled into one record you keep</li>
-          <li>Integrations with the systems you already use</li>
-          <li>Your processes set up on the platform, with training</li>
-          <li>Your own brand, domain and product catalogue, if you want them</li>
-        </ul>
-        <div class="tier-act"><a class="btn-ghost" href="mailto:anders@skanna.site?subject=Skanna%20implementation&amp;body=We%27d%20like%20help%20digitising%20our%20buildings%2C%20systems%20or%20processes.%0A%0ACompany%3A%0AWhat%20we%27d%20want%20to%20digitise%3A%0ASystems%20we%20use%20today%3A%0ATimeline%3A%0A">Talk about a project</a></div>
-      </div>
-    </div>
-    <div class="start-also">
-      <a href="#ai"><span class="k">Free to draft</span><strong>Connect your own AI</strong>Let it draft the model through the Skanna MCP connector.</a>
-      <a href="#ai"><span class="k">One-off price per building</span><strong>Have it done for you</strong>Send your drawings or scans and get the finished model back.</a>
-    </div>
-  </section>
-
-  <section id="ai">
-    <h2>Digitise a building with your own AI, or have it done for you</h2>
-    <p class="section-lede">A Skanna model is <strong>open, documented JSON</strong>. So
-    <strong>your own AI can build it directly</strong>, through a connector that is live today.
-    <strong>An army of drafters that costs what your tokens cost.</strong></p>
-
-    <figure class="shot-fig">
-      <div class="shot-frame">
-        <div class="chrome"><i></i><i></i><i></i><span>Your own AI, modelling in Skanna</span></div>
-        <video muted loop playsinline preload="none" data-autoplay width="1280" height="720" poster="assets/ai-modelling-poster.jpg" aria-label="A restaurant fit-out modelled by AI in Skanna: the plan with every object labelled, then the 3D model with its kitchen, seating and ceiling services, and a walk through it"><source src="assets/ai-modelling.mp4" type="video/mp4"></video>
-      </div>
-      <figcaption class="shot-cap"><strong>Modelled by AI:</strong> a restaurant fit-out, drafted from its as-built drawings.</figcaption>
-    </figure>
-
-    <div class="doors">
-      <div class="door primary">
-        <div class="for">Connect your own AI · free to draft</div>
-        <h4>The Skanna MCP connector</h4>
-        <p>Add Skanna to ChatGPT, Claude or any AI that takes MCP connectors. One URL, no
-        login. Give it your drawings, scans or files and it drafts the model floor by floor.</p>
-        <ul>
-          <li>Drafting is free. Claim the building into your account to host it.</li>
-          <li>Every draft is labelled <strong>AI-drafted</strong>. A person still checks it
-          against the source.</li>
-        </ul>
-        <div class="act"><a class="btn" href="https://mcp.skanna.site/">Connect your AI</a></div>
-        <p class="after">Connector URL: <code>https://mcp.skanna.site/mcp</code></p>
-      </div>
-
-      <div class="door">
-        <div class="for">Done for you · one-off price per building</div>
-        <h4>Have your building digitised</h4>
-        <p>Send me what you have: drawings, scanned paper, LiDAR scans, photos or a 3D model.
-        I model it, check every step against the source, and hand over the model, the drawings
-        and a published twin.</p>
-        <ul>
-          <li>One price per building, quoted up front.</li>
-          <li>Changes after a round are billed as an extra round.</li>
-        </ul>
-        <div class="act"><a class="btn-ghost" href="mailto:anders@skanna.site?subject=Digitise%20a%20building&amp;body=The%20building%3A%0AWhere%20it%20is%3A%0AWhat%20we%20have%20(DWG%2FDXF%2C%20PDFs%2C%20scans%2C%20photos%2C%20a%203D%20model)%3A%0AWhat%20we%20want%20at%20the%20end%3A%0A">Ask about your building</a></div>
-        <p class="after">Started a draft with your own AI already? Include its claim link and I'll
-        pick it up from there.</p>
-      </div>
-    </div>
-  </section>
-
 
   <section id="how">
-    <h2>How it works</h2>
-    <p class="section-lede">Five stages, once per building. <strong>Click a stage to open
-    it.</strong></p>
-
-    <div class="flow" id="flow">
-      <button class="stage" type="button" aria-expanded="false" aria-controls="p1" data-stage="1">
-        <span class="n">01</span>
-        <h3>There is a building</h3>
-        <p>Standing, under construction, or still an idea on paper.</p>
-        <span class="more">Open →</span>
-      </button>
-      <button class="stage" type="button" aria-expanded="true" aria-controls="p2" data-stage="2">
-        <span class="n">02</span>
-        <h3>Start from anything</h3>
-        <p>Scan, splat, CAD file, drawing, sketch, or nothing at all.</p>
-        <span class="more">6 ways in →</span>
-      </button>
-      <button class="stage" type="button" aria-expanded="false" aria-controls="p3" data-stage="3">
-        <span class="n">03</span>
-        <h3>Unify in BIM Author</h3>
-        <p>One model in the browser. Add what you need, from wherever you have it.</p>
-        <span class="more">Open →</span>
-      </button>
-      <button class="stage" type="button" aria-expanded="false" aria-controls="p4" data-stage="4">
-        <span class="n">04</span>
-        <h3>Use the twin instead</h3>
-        <p>Drawings, visuals, quantities, planning and design, all off one model.</p>
-        <span class="more">Open →</span>
-      </button>
-      <button class="stage" type="button" aria-expanded="false" aria-controls="p5" data-stage="5">
-        <span class="n">05</span>
-        <h3>It lives with the building</h3>
-        <p>Updated as the building changes, and handed on when it sells.</p>
-        <span class="more">Open →</span>
-      </button>
-    </div>
-
-    <div class="flow-panel" id="p1" hidden>
-      <h4>Any building, at any point in its life</h4>
-      <p>It does not matter whether the building is a hundred years old, half-built, or a
-      concept nobody has poured concrete for yet. <strong>The twin is not a project
-      deliverable. It is the building's record</strong>, and it can be started at any stage.</p>
-      <ul>
-        <li><strong>Existing:</strong> nobody has a current, correct set of information about
-        it. Capture it once and stop re-surveying it every time something needs doing.</li>
-        <li><strong>Under construction:</strong> the model tracks what is actually being
-        built, not what was drawn. What comes out at the end is a real as-built.</li>
-        <li><strong>Concept:</strong> draw it before it exists, sell from it, get the permit
-        drawings out of it, and keep the same file all the way through construction.</li>
-      </ul>
-    </div>
-
-    <div class="flow-panel" id="p2">
-      <h4>Six ways in, and all of them end at the same model</h4>
-      <p>Only one of them needs a scanner. Everything after this stage happens in a browser
-      tab, and you can <strong>mix them freely</strong>: scan the ground floor, trace the
-      architect's DXF for the first, draw the loft from a tape measure. One model either way.</p>
-      <div class="routes" role="tablist" aria-label="Ways to start a model">
-        <button class="route-chip" type="button" role="tab" aria-selected="true" data-route="lidar">LiDAR scan</button>
-        <button class="route-chip" type="button" role="tab" aria-selected="false" data-route="splat">Gaussian splat / photos</button>
-        <button class="route-chip" type="button" role="tab" aria-selected="false" data-route="cad">CAD: DWG, DXF, IFC</button>
-        <button class="route-chip" type="button" role="tab" aria-selected="false" data-route="plan">Drawing, PDF or SVG</button>
-        <button class="route-chip" type="button" role="tab" aria-selected="false" data-route="model">A 3D model you own</button>
-        <button class="route-chip" type="button" role="tab" aria-selected="false" data-route="scratch">A napkin sketch</button>
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">How it works</div>
+        <h2>Four steps, from your building to a link.</h2>
       </div>
-      <div class="route-detail" id="routeDetail">
-        <!-- filled by script; this copy is the no-JS fallback -->
-        <span class="tag">Fastest and most accurate</span>
-        <p><strong>LiDAR scan.</strong> Walk the building with an iPhone or iPad Pro and come
-        out with measured geometry, photos and 360° panoramas, all positioned in space. One
-        visit, everything collected at once.</p>
-      </div>
-    </div>
-
-    <div class="flow-panel" id="p3" hidden>
-      <h4>One place where it all comes together</h4>
-      <p>BIM Author is a browser tool. Whatever you brought in stage two goes underneath as a
-      reference, and you draw the real building on top of it: walls, openings, slabs, roofs,
-      stairs, railings, columns, beams, services and finishes, with <strong>each object carrying
-      its real specification</strong>, floor by floor.</p>
-      <p>You are never locked to one source. Trace the scan where you have one, switch to the
-      architect's DXF for the floor you don't, and measure the rest by hand.
-      <strong>Nothing is invented</strong>: every dimension comes off a real measurement.
-      What comes out is a proper IFC model, not a picture of one.</p>
-    </div>
-
-    <div class="flow-panel" id="p4" hidden>
-      <h4>This is where the value actually arrives</h4>
-      <p>Once the model exists, the work you used to commission separately becomes an output
-      of it, generated in minutes from a single file that <strong>cannot contradict
-      itself</strong>.</p>
-      <ul>
-        <li><strong>Drawings:</strong> plans, elevations and sections on your own title block,
-        with dimensions and schedules. PDF, SVG or DXF. A revision is a re-issue, not a redraw.</li>
-        <li><strong>Visualisation:</strong> the render is the model. No separate pipeline, no
-        render budget per campaign.</li>
-        <li><strong>Calculation:</strong> areas, quantities and schedules come out of the same
-        objects you drew.</li>
-        <li><strong>Planning and design:</strong> test a renovation, an extension or a
-        repurposing against geometry that is actually correct.</li>
-        <li><strong>Sharing:</strong> publish it to a link anyone opens in a browser, with no
-        app and no account.</li>
-      </ul>
-    </div>
-
-    <div class="flow-panel" id="p5" hidden>
-      <h4>The twin doesn't expire when the project does</h4>
-      <p>A drawing set is finished the day it is issued and starts going stale the day after.
-      A twin is the opposite: it is <strong>the same file for the life of the
-      building</strong>, and every change updates the record instead of starting a new one.</p>
-      <ul>
-        <li>Adjust measurements when something is rebuilt, rerouted or replaced</li>
-        <li>Log purchases, invoices, warranties and manuals against the object they belong to</li>
-        <li>Keep service history, condition and inspections on the equipment itself</li>
-        <li>Hand the twin over with the property when it sells. The next owner inherits
-        twenty years of accurate information instead of a tape measure</li>
-      </ul>
-    </div>
-
-    <p class="ifc-note">More on <a href="why.html">why buildings lose their information</a>
-    and <a href="capture-methods.html">what goes wrong with each capture method</a>.</p>
-  </section>
-
-  <section id="who">
-    <h2>Who this is for</h2>
-    <p class="section-lede">Everybody gets <strong>the whole platform</strong>. The rows only
-    show where you start.</p>
-    <div class="router">
-      <a class="row" href="#how">
-        <span class="who">Property owners</span>
-        <span class="what"><strong>The main one.</strong> Stop paying for the same survey
-        twice. An old floor plan is enough to start, and the twin goes with the property when
-        you sell.</span>
-        <span class="arrow">Start your own →</span>
-      </a>
-      <a class="row" href="#twin">
-        <span class="who">Property developers</span>
-        <span class="what">Sell off-plan from a twin of each unit. Keep the same models for
-        permits, construction, handover and operations.</span>
-        <span class="arrow">The twin →</span>
-      </a>
-      <a class="row" href="#twin">
-        <span class="who">Hotel &amp; property operators</span>
-        <span class="what">Know what you own. Every fixture and finish located, with
-        maintenance kept on the objects.</span>
-        <span class="arrow">Building data →</span>
-      </a>
-      <a class="row" href="#web">
-        <span class="who">Designers &amp; fit-out teams</span>
-        <span class="what">Author and share in a browser. No CAD seat, no scanner, no render
-        budget.</span>
-        <span class="arrow">BIM Author →</span>
-      </a>
-      <a class="row" href="#access">
-        <span class="who">Teams paying for CAD seats</span>
-        <span class="what">Cut the licences, the surveys and the separate systems around
-        them.</span>
-        <span class="arrow">Talk it through →</span>
-      </a>
-    </div>
-  </section>
-
-  <section id="twin">
-    <h2>What the model gives you</h2>
-    <p class="section-lede">Publish the model to a link. Anyone opens the rendered building in
-    their browser, with <strong>no software and no account</strong>.</p>
-
-    <div class="shot-frame shot-wide">
-      <div class="chrome"><i></i><i></i><i></i><span>Digital twin · dollhouse view, after dark</span></div>
-      <img src="assets/twin-hero-dollhouse.jpg" width="1800" height="756" alt="A digital twin of a two-bedroom apartment seen from above with the roof off, after dark: rendered walls, tiled floors, a fitted kitchen, a stone feature wall, and a furnished terrace with a pool, all lit by the building's own fixtures" loading="lazy">
-    </div>
-
-    <div class="caps tags" style="margin-top:16px">
-      <div class="cap"><h4>Sun study</h4></div>
-      <div class="cap"><h4>2D drawings, in vector</h4></div>
-      <div class="cap"><h4>Lighting</h4></div>
-      <div class="cap"><h4>Walk and orbit</h4></div>
-      <div class="cap"><h4>Measure anything</h4></div>
-      <div class="cap"><h4>Click for the data</h4></div>
-      <div class="cap"><h4>Building services</h4></div>
-      <div class="cap"><h4>Materials the viewer picks</h4></div>
-      <div class="cap"><h4>Furniture and equipment</h4></div>
-      <div class="cap"><h4>Pins</h4></div>
-      <div class="cap"><h4>Property portal</h4></div>
-      <div class="cap"><h4>Operations</h4></div>
-    </div>
-    <p class="ifc-note">See <a href="materials-and-furniture.html">every material and furniture object available today</a>.</p>
-  </section>
-
-  <section id="compare">
-    <h2>How it compares</h2>
-    <p class="section-lede">A fraction of the cost of a CAD seat. Every tool below is good at
-    its own part, but <strong>keeping a building documented needs all the parts</strong>. Open a
-    row to compare.</p>
-    <div class="router cmp-list">
-      <details class="cmp">
-        <summary><span class="who">Reality-capture platforms</span><span class="what">Good at capturing a building. The model, the drawings and the life of the building happen somewhere else.</span><span class="arrow">Compare</span></summary>
-        <div class="cmp-grid">
-          <div class="cmp-row cmp-head"><span></span><span class="us">Skanna</span><span>Reality-capture platforms</span></div>
-          <div class="cmp-row"><span class="cap-name">Capture the real building</span><span class="us"><span class="mark y">✓</span>Free LiDAR app, or bring photos, a splat or a scan</span><span><span class="mark y">✓</span>Their own camera or phone app</span></div>
-          <div class="cmp-row"><span class="cap-name">Author a structured BIM model</span><span class="us"><span class="mark y">✓</span>In the browser, floor by floor</span><span><span class="mark p">~</span>Usually a paid drafting service</span></div>
-          <div class="cmp-row"><span class="cap-name">Permit-grade 2D drawings</span><span class="us"><span class="mark y">✓</span>Generated on your title block, PDF · SVG · DXF</span><span><span class="mark p">~</span>Ordered as a deliverable</span></div>
-          <div class="cmp-row"><span class="cap-name">Photoreal visuals</span><span class="us"><span class="mark y">✓</span>The render is the model, no separate pipeline</span><span><span class="mark p">~</span>The capture is the visual</span></div>
-          <div class="cmp-row"><span class="cap-name">Shareable on a plain link</span><span class="us"><span class="mark y">✓</span>No app, no account, no download</span><span><span class="mark y">✓</span></span></div>
-          <div class="cmp-row"><span class="cap-name">Sun study, lighting, services</span><span class="us"><span class="mark y">✓</span>In the shared twin, for the viewer</span><span><span class="mark n">✗</span></span></div>
-          <div class="cmp-row"><span class="cap-name">Data on every object</span><span class="us"><span class="mark y">✓</span>Specification, quantities, schedules, service history</span><span><span class="mark p">~</span>Tags and annotations</span></div>
-          <div class="cmp-row"><span class="cap-name">Open formats out</span><span class="us"><span class="mark y">✓</span>IFC · GLB · DXF · SVG · PDF, always</span><span><span class="mark p">~</span>Often tier-gated</span></div>
-          <div class="cmp-row"><span class="cap-name">Lives with the building afterwards</span><span class="us"><span class="mark y">✓</span>Updated for life, handed on when it sells</span><span><span class="mark p">~</span>A dated capture of one day</span></div>
-          <div class="cmp-row"><span class="cap-name">What it runs on</span><span class="us"><span class="mark y">✓</span>Any browser. Nothing to install</span><span><span class="mark y">✓</span>Browser, plus capture hardware</span></div>
-          <div class="cmp-row"><span class="cap-name">What it costs</span><span class="us"><span class="mark y">✓</span>App free. Free for your own home, €99 per seat for client work</span><span>Per-space subscription, plus hardware, plus per-deliverable fees</span></div>
+      <div class="steps">
+        <div class="step">
+          <div class="media"><video muted loop playsinline preload="none" data-autoplay poster="assets/live-onsite-poster.jpg?v=2" aria-label="Scanning a villa on site with an iPhone"><source src="assets/live-onsite.mp4?v=2" type="video/mp4"></video></div>
+          <div class="body"><div class="num">1 · Capture</div><h3>Scan it, or use what you have</h3>
+          <p>Scan with an iPhone or iPad. Or start from your drawings, or photos and a tape measure.</p></div>
         </div>
-      </details>
-      <details class="cmp">
-        <summary><span class="who">Desktop CAD and BIM suites</span><span class="what">Built for authoring, on a workstation with a per-seat licence. No capture, and the file closes with the project.</span><span class="arrow">Compare</span></summary>
-        <div class="cmp-grid">
-          <div class="cmp-row cmp-head"><span></span><span class="us">Skanna</span><span>Desktop CAD and BIM suites</span></div>
-          <div class="cmp-row"><span class="cap-name">Capture the real building</span><span class="us"><span class="mark y">✓</span>Free LiDAR app, or bring photos, a splat or a scan</span><span><span class="mark n">✗</span>Separate hardware and software</span></div>
-          <div class="cmp-row"><span class="cap-name">Author a structured BIM model</span><span class="us"><span class="mark y">✓</span>In the browser, floor by floor</span><span><span class="mark y">✓</span>The thing they are built for</span></div>
-          <div class="cmp-row"><span class="cap-name">Permit-grade 2D drawings</span><span class="us"><span class="mark y">✓</span>Generated on your title block, PDF · SVG · DXF</span><span><span class="mark y">✓</span>Drawn and maintained by hand</span></div>
-          <div class="cmp-row"><span class="cap-name">Photoreal visuals</span><span class="us"><span class="mark y">✓</span>The render is the model, no separate pipeline</span><span><span class="mark p">~</span>Extra tools, extra licences, extra time</span></div>
-          <div class="cmp-row"><span class="cap-name">Shareable on a plain link</span><span class="us"><span class="mark y">✓</span>No app, no account, no download</span><span><span class="mark p">~</span>Usually a viewer plus accounts</span></div>
-          <div class="cmp-row"><span class="cap-name">Sun study, lighting, services</span><span class="us"><span class="mark y">✓</span>In the shared twin, for the viewer</span><span><span class="mark y">✓</span>For the author, on the desktop</span></div>
-          <div class="cmp-row"><span class="cap-name">Data on every object</span><span class="us"><span class="mark y">✓</span>Specification, quantities, schedules, service history</span><span><span class="mark y">✓</span></span></div>
-          <div class="cmp-row"><span class="cap-name">Open formats out</span><span class="us"><span class="mark y">✓</span>IFC · GLB · DXF · SVG · PDF, always</span><span><span class="mark y">✓</span>IFC and DWG</span></div>
-          <div class="cmp-row"><span class="cap-name">Lives with the building afterwards</span><span class="us"><span class="mark y">✓</span>Updated for life, handed on when it sells</span><span><span class="mark p">~</span>A project file that closes</span></div>
-          <div class="cmp-row"><span class="cap-name">What it runs on</span><span class="us"><span class="mark y">✓</span>Any browser. Nothing to install</span><span><span class="mark n">✗</span>Workstation, per-seat licence</span></div>
-          <div class="cmp-row"><span class="cap-name">What it costs</span><span class="us"><span class="mark y">✓</span>App free. Free for your own home, €99 per seat for client work</span><span>Per-seat licences, typically thousands per year, each</span></div>
+        <div class="step">
+          <div class="media"><video muted loop playsinline preload="none" data-autoplay poster="assets/bim-author-hdc-poster.jpg" aria-label="Cadda: a sports centre's scan and old floor plan lined up and traced, then its drawing sheet and the 3D model"><source src="assets/bim-author-hdc.mp4" type="video/mp4"></video></div>
+          <div class="body"><div class="num">2 · Author</div><h3>Draw it in Cadda</h3>
+          <p>Trace walls, doors, windows, roofs and rooms right in your browser. Drawings come out by themselves.</p></div>
         </div>
-      </details>
-      <details class="cmp">
-        <summary><span class="who">3D hosting and viewers</span><span class="what">Good at showing a model. Not a capture tool, and not an authoring tool.</span><span class="arrow">Compare</span></summary>
-        <div class="cmp-grid">
-          <div class="cmp-row cmp-head"><span></span><span class="us">Skanna</span><span>3D hosting and viewers</span></div>
-          <div class="cmp-row"><span class="cap-name">Capture the real building</span><span class="us"><span class="mark y">✓</span>Free LiDAR app, or bring photos, a splat or a scan</span><span><span class="mark n">✗</span>Not a capture tool</span></div>
-          <div class="cmp-row"><span class="cap-name">Author a structured BIM model</span><span class="us"><span class="mark y">✓</span>In the browser, floor by floor</span><span><span class="mark n">✗</span></span></div>
-          <div class="cmp-row"><span class="cap-name">Permit-grade 2D drawings</span><span class="us"><span class="mark y">✓</span>Generated on your title block, PDF · SVG · DXF</span><span><span class="mark n">✗</span></span></div>
-          <div class="cmp-row"><span class="cap-name">Photoreal visuals</span><span class="us"><span class="mark y">✓</span>The render is the model, no separate pipeline</span><span><span class="mark p">~</span>Whatever you upload</span></div>
-          <div class="cmp-row"><span class="cap-name">Shareable on a plain link</span><span class="us"><span class="mark y">✓</span>No app, no account, no download</span><span><span class="mark y">✓</span></span></div>
-          <div class="cmp-row"><span class="cap-name">Sun study, lighting, services</span><span class="us"><span class="mark y">✓</span>In the shared twin, for the viewer</span><span><span class="mark p">~</span>Lighting only</span></div>
-          <div class="cmp-row"><span class="cap-name">Data on every object</span><span class="us"><span class="mark y">✓</span>Specification, quantities, schedules, service history</span><span><span class="mark p">~</span>Annotations</span></div>
-          <div class="cmp-row"><span class="cap-name">Open formats out</span><span class="us"><span class="mark y">✓</span>IFC · GLB · DXF · SVG · PDF, always</span><span><span class="mark y">✓</span>glTF</span></div>
-          <div class="cmp-row"><span class="cap-name">Lives with the building afterwards</span><span class="us"><span class="mark y">✓</span>Updated for life, handed on when it sells</span><span><span class="mark n">✗</span>A published asset</span></div>
-          <div class="cmp-row"><span class="cap-name">What it runs on</span><span class="us"><span class="mark y">✓</span>Any browser. Nothing to install</span><span><span class="mark y">✓</span>Browser</span></div>
-          <div class="cmp-row"><span class="cap-name">What it costs</span><span class="us"><span class="mark y">✓</span>App free. Free for your own home, €99 per seat for client work</span><span>Free to modest, hosting only</span></div>
+        <div class="step">
+          <div class="media"><img src="assets/learn/twin-configurator.jpg" width="670" height="499" loading="lazy" style="object-position:50% 12%" alt="A twin of four terrace homes with the Materials panel open, offering a birch wood floor or a tile floor"></div>
+          <div class="body"><div class="num">3 · Stage</div><h3>Pick finishes, furniture and light</h3>
+          <p>Try a wood floor or tile. Place furniture. See the sun and the lights at any time of day.</p></div>
         </div>
-      </details>
-    </div>
-    <p class="pricing-note">From public product information and our own use, September 2026.
-    Think a row is unfair? <a href="mailto:anders@skanna.site">Tell me</a>.</p>
-  </section>
-
-  <section id="independent">
-    <h2>Who is behind it</h2>
-    <p class="section-lede"><strong>A new approach to digitising buildings.</strong> Fully
-    independent of legacy CAD. Shaped by teams of professionals with extensive experience in
-    reality capture, CAD and being on site.</p>
-  </section>
-
-  <section id="requirements">
-    <h2>Requirements</h2>
-    <div class="req-cards">
-      <div class="req-card req-web">
-        <div class="req-text"><strong>Skanna Web: a browser</strong>Safari, Chrome, Edge,
-        Firefox or any other modern browser. That's all.</div>
-      </div>
-      <div class="req-card req-ios">
-        <div class="req-text"><strong>Skanna Site Capture (iOS): only needs LiDAR</strong>iPhone&nbsp;12&nbsp;Pro
-        or any later Pro, or iPad&nbsp;Pro 2020 or later, on iOS&nbsp;16+. Optional.</div>
+        <div class="step">
+          <div class="media"><video muted loop playsinline preload="none" data-autoplay poster="assets/live-twin-2d3d-wide-poster.jpg" aria-label="A shared twin in the browser, switching between 3D and its 2D drawings"><source src="assets/live-twin-2d3d-wide.mp4" type="video/mp4"></video></div>
+          <div class="body"><div class="num">4 · Present</div><h3>Share one link</h3>
+          <p>It opens on any phone or computer, in 3D and as drawings. No app and no account.</p></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="support">
-    <h2>Support &amp; contact</h2>
-    <div class="contact-block">
-      <p>Questions or feedback? Email <a href="mailto:anders@skanna.site">anders@skanna.site</a>
-      and you'll get a reply from me directly.</p>
-    </div>
-  </section>
-
-  <section id="live">
-    <h2>In use today</h2>
-    <div class="closer-head">
-      <h3>This is in production, not in beta.</h3>
-      <p>On site on multiple continents, making drawings and digital twins for homes,
-      developments, a restaurant, sports centres and mixed-use buildings. <strong>Making a
-      difference from the ground up</strong>, in developing markets as much as anywhere.</p>
-    </div>
-
-    <div class="live-grid">
-      <article class="live wide">
-        <div class="live-media two">
-          <figure>
-            <video muted loop playsinline preload="none" data-autoplay width="1280" height="720" poster="assets/live-onsite-poster.jpg?v=2" aria-label="Scanning a villa under construction with an iPhone, on site"><source src="assets/live-onsite.mp4?v=2" type="video/mp4"></video>
-            <figcaption>On site</figcaption>
-          </figure>
-          <figure class="screen">
-            <video muted loop playsinline preload="none" data-autoplay width="1280" height="718" poster="assets/live-twin-2d3d-wide-poster.jpg" aria-label="A published twin in the browser, switching between the 3D twin and its 2D drawings: plan, elevations and a section on a title block"><source src="assets/live-twin-2d3d-wide.mp4" type="video/mp4"></video>
-            <figcaption>The drawings and the twin</figcaption>
-          </figure>
-        </div>
-        <div class="live-body">
-          <div class="kicker">One model, many jobs</div>
-          <h3>A 100-unit development, and everything else the model can do</h3>
-          <p>The same models give the permit and construction drawings, a buyer walkthrough
-          of each unit, and the operations and maintenance system. Villas are measured on site
-          as they are built.</p>
-          <ul class="live-uses">
-            <li><strong>Virtual tours</strong></li>
-            <li><strong>Photoreal renderings</strong></li>
-            <li><strong>MEP</strong></li>
-            <li><strong>Operations and maintenance</strong></li>
+  <section id="start">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Start today</div>
+        <h2>Two free tools. Use one or both.</h2>
+      </div>
+      <div class="tools">
+        <div class="card hi">
+          <div class="kicker" style="margin-bottom:10px">Cadda · in your browser</div>
+          <h3>Start with your own house today</h3>
+          <p>Sign up, add your address and start drawing. You don't need to know CAD.
+          <strong>Give it a little time.</strong> Most people get going in an evening.</p>
+          <ul>
+            <li>One home free: model, drawings, 3D and IFC</li>
+            <li>Another address: €49 once</li>
+            <li>Share it as a live twin: €9 a month</li>
           </ul>
-          <dl class="live-io">
-            <dt>Started from</dt><dd>The architect's DWG and PDF layouts, LiDAR scans and measurements on site</dd>
-            <dt>Delivered</dt><dd>IFC models, drawing sets, published twins, renderings, an operations system</dd>
-          </dl>
+          <div class="act"><a class="btn" href="https://app.skanna.site/?signup">Start free</a></div>
         </div>
-      </article>
-
-      <article class="live">
-        <div class="kicker">Restaurant fit-out</div>
-        <h3>A restaurant in a shopping mall</h3>
-        <p>An 83-page as-built drawing set, turned into a full model and a published twin.</p>
-        <dl class="live-io">
-          <dt>Started from</dt><dd>As-built PDF drawings</dd>
-          <dt>Delivered</dt><dd>IFC model, drawings, published twin</dd>
-        </dl>
-      </article>
-
-      <article class="live">
-        <div class="kicker">Sports centre</div>
-        <h3>A converted factory with no drawings at all</h3>
-        <p>Captured with an iPhone in eight LiDAR scans and modelled straight off them.</p>
-        <dl class="live-io">
-          <dt>Started from</dt><dd>iPhone LiDAR scans, nothing else</dd>
-          <dt>Delivered</dt><dd>Floor plan, model and twin</dd>
-        </dl>
-      </article>
-
-      <article class="live">
-        <div class="kicker">Mixed-use building</div>
-        <h3>Shops and apartments, from scanned paper permits</h3>
-        <p>Paper permits, scanned and traced floor by floor from the basements up.</p>
-        <dl class="live-io">
-          <dt>Started from</dt><dd>Scanned paper drawings</dd>
-          <dt>Delivered</dt><dd>The whole building, basements to roof</dd>
-        </dl>
-      </article>
-    </div>
-  </section>
-
-  <section id="access">
-    <h2>Get access</h2>
-    <div class="closer-head">
-      <p><strong>Anyone can start today.</strong> Your own home is free. Companies choose
-      Company inside the app.</p>
-    </div>
-
-    <div class="offer">
-      <span class="count">Open now</span>
-      <span class="terms">Free for your own home. Company from €99 per seat a month.</span>
-      <span class="fine"><a href="https://app.skanna.site/?signup">Start free →</a></span>
-    </div>
-
-    <div class="doors">
-      <div class="door primary">
-        <div class="for">For companies</div>
-        <h4>Start today by email</h4>
-        <p>Tell me what you need and roughly how many seats, and I'll set up your Company
-        account.</p>
-        <div class="act"><a class="btn" href="mailto:anders@skanna.site?subject=Skanna%20for%20our%20company&amp;body=Company%3A%0ACountry%3A%0AWhat%20we%20need%20from%20the%20platform%3A%0ARoughly%20how%20many%20seats%3A%0AQuestions%3A%0A">Email anders@skanna.site</a></div>
-        <p class="after">Interest is high, so a reply can take a few days.</p>
-      </div>
-
-      <div class="door">
-        <div class="for">If you make the products</div>
-        <h4>Talk partnerships</h4>
-        <p>Build on top of Skanna. Your products go into the model at real dimensions with
-        their data, placed by hand or by AI. See <a href="materials-and-furniture.html">the library today</a>.</p>
-        <ul>
-          <li>Material calculation</li>
-          <li>Custom furniture and joinery</li>
-          <li>Materials and fittings suppliers</li>
-          <li>Furniture and appliance brands</li>
-          <li>Design-and-build and renovation firms</li>
-        </ul>
-        <div class="act">
-          <a class="btn-ghost" href="mailto:anders@skanna.site?subject=Skanna%20partnership&amp;body=We%27d%20like%20to%20talk%20about%20a%20partnership.%0A%0ACompany%3A%0AWhat%20we%20do%3A%0AMarkets%3A%0AWhat%20we%27d%20want%20out%20of%20it%3A%0A">Talk partnerships</a>
+        <div class="card" id="app">
+          <div class="app-head">
+            <img src="assets/app-icon.png" width="56" height="56" alt="The Skanna Site Capture app icon">
+            <div><div class="kicker" style="margin:0 0 4px">iPhone and iPad app</div><h3>Skanna Site Capture</h3></div>
+          </div>
+          <p><strong>Have an iPhone or iPad with LiDAR?</strong> Walk through your house and scan
+          it. Photos, 360° panoramas and notes come along, true to scale. Free, no account.</p>
+          <p class="muted" style="margin-bottom:6px">No LiDAR? Use what you have:</p>
+          <div class="chips">
+            <span class="chip">Your drawings</span>
+            <span class="chip">Photos and a tape</span>
+            <span class="chip">A friend's Pro iPhone</span>
+          </div>
+          <div class="act cta-row">
+            <a class="app-badge" href="https://apps.apple.com/app/id6789603042"><img src="assets/app-store-badge.svg" width="144" height="48" alt="Download on the App Store"></a>
+            <a href="learn/start.html#no-lidar">How to start without LiDAR →</a>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <footer>
-    <span>© 2026 Skanna OÜ · Registry code 17576052 · Jõe tn 3-313, 10151 Tallinn, Estonia</span>
-    <span class="legal">Apple, the Apple logo, iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.</span>
-    <nav class="links">
-      <a href="https://www.linkedin.com/company/skannabim/">LinkedIn</a>
-      <a href="https://www.instagram.com/skannabim/">Instagram</a>
-      <a href="https://x.com/skannabim">X</a>
-      <a href="https://www.tiktok.com/@skannabim">TikTok</a>
-      <a href="https://www.facebook.com/SkannaBIM">Facebook</a>
-      <a href="https://www.youtube.com/@SkannaBIM">YouTube</a>
-      <a href="materials-and-furniture.html">Materials and furniture</a>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="mailto:anders@skanna.site">Support</a>
-    </nav>
-  </footer>
+  <section id="in-use">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">In use today</div>
+        <h2>Real buildings, not mock-ups.</h2>
+        <p>On site on several continents, making drawings and digital twins for homes,
+        developments, restaurants and sports centres.</p>
+      </div>
+      <div class="uses">
+        <div class="use">
+          <div class="media"><img src="assets/learn/model-dollhouse.jpg" width="800" height="455" loading="lazy" alt="Four terrace homes in 3D with the roof off, furnished, with a stone feature wall and terraces"></div>
+          <div class="body"><h3>Four terrace homes</h3><p>Two measured on site, two drawn from the floor plan. One model, furnished.</p></div>
+        </div>
+        <div class="use">
+          <div class="media"><video muted loop playsinline preload="none" data-autoplay poster="assets/ai-modelling-poster.jpg" aria-label="A restaurant fit-out in 3D with its kitchen, seating and ceiling services"><source src="assets/ai-modelling.mp4" type="video/mp4"></video></div>
+          <div class="body"><h3>A restaurant in a mall</h3><p>An 83-page as-built drawing set, turned into a full model and a twin.</p></div>
+        </div>
+        <div class="use">
+          <div class="media"><img src="assets/twin-hero-dollhouse.jpg" width="1800" height="756" loading="lazy" alt="An apartment twin after dark, roof off, lit by its own fixtures"></div>
+          <div class="body"><h3>A 100-unit development</h3><p>Permit drawings, buyer walkthroughs and the maintenance system, from the same models.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="prices">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Prices</div>
+        <h2>Free for your home. Simple for companies.</h2>
+      </div>
+      <div class="cards">
+        <div class="card hi">
+          <div class="kicker" style="margin-bottom:8px">Private</div>
+          <div class="price">Free</div>
+          <p>Your own home, at one address. Model, drawings, 3D and IFC.</p>
+          <p class="small">Another address €49 once. Share it as a live twin for €9 a month.</p>
+          <div class="act"><a class="btn" href="https://app.skanna.site/?signup">Start free</a></div>
+        </div>
+        <div class="card">
+          <div class="kicker" style="margin-bottom:8px">Company</div>
+          <div class="price">€99 <small>per seat a month</small></div>
+          <p>For firms working for clients. Unlimited sites, every twin included, and Skanna
+          Engineering (beta).</p>
+          <p class="small">Or €990 per seat a year. Invite your colleagues to your seats.</p>
+          <div class="act"><a class="btn-ghost" href="https://app.skanna.site/?signup">Start now</a></div>
+        </div>
+        <div class="card">
+          <div class="kicker" style="margin-bottom:8px">Done for you</div>
+          <div class="price">Quoted</div>
+          <p>Send us your drawings or scans and get the finished model back. Or let us set up
+          your buildings and systems on Skanna.</p>
+          <p class="small">Priced per project.</p>
+          <div class="act"><a class="btn-ghost" href="mailto:anders@skanna.site?subject=Skanna%20project">Talk about a project</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="learn">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Learn</div>
+        <h2>Everything else is in the knowledge base.</h2>
+        <p>Guides, videos, articles, the standards we follow, and how to set Skanna up for
+        the work you do.</p>
+      </div>
+      <div class="cards">
+        <a class="card" href="learn/start.html"><h3>Getting started</h3><p>Your first house in Cadda, scanning with the app, and starting without LiDAR.</p><span class="go">Read →</span></a>
+        <a class="card" href="learn/videos.html"><h3>Videos</h3><p>New how-tos, and five years of LiDAR tests and app reviews.</p><span class="go">Watch →</span></a>
+        <a class="card" href="learn/use-cases.html"><h3>For your kind of work</h3><p>Home owner, surveyor, virtual tours, developer, engineer or operator.</p><span class="go">Read →</span></a>
+      </div>
+      <p style="margin-top:22px"><a class="btn-ghost" href="learn/">Open the knowledge base</a></p>
+    </div>
+  </section>
+
+  <section class="closer">
+    <div class="wrap">
+      <h2>Start with your own house today.</h2>
+      <p>It's free. Plan an evening, and you'll have the first floor drawn.</p>
+      <div class="cta-row">
+        <a class="btn" href="https://app.skanna.site/?signup">Start free</a>
+        <a class="btn-ghost" href="mailto:anders@skanna.site">Ask a question</a>
+      </div>
+    </div>
+  </section>
+
 </main>
 
-<script>
-// The overview infographic. Five stages, one panel open at a time; stage two
-// holds the six ways in, each swapping the detail block below the chips. All
-// of it degrades to the markup already in the page if this never runs.
-(function () {
-  var flow = document.getElementById('flow');
-  var detail = document.getElementById('routeDetail');
-  if (!flow) return;
+<footer>
+  <div class="wrap">
+    <nav>
+      <a href="learn/">Learn</a>
+      <a href="learn/start.html">Getting started</a>
+      <a href="learn/videos.html">Videos</a>
+      <a href="learn/standards.html">Standards</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="mailto:anders@skanna.site">Support</a>
+      <a href="https://www.linkedin.com/company/skannabim/">LinkedIn</a>
+      <a href="https://www.youtube.com/@LiDAR3D">YouTube</a>
+      <a href="https://www.instagram.com/skannabim/">Instagram</a>
+      <a href="https://www.facebook.com/SkannaBIM">Facebook</a>
+      <a href="https://x.com/skannabim">X</a>
+      <a href="https://www.tiktok.com/@skannabim">TikTok</a>
+    </nav>
+    <span>© 2026 Skanna OÜ · Registry code 17576052 · Jõe tn 3-313, 10151 Tallinn, Estonia</span>
+    <span class="legal">Apple, the Apple logo, iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.</span>
+  </div>
+</footer>
 
-  var stages = flow.querySelectorAll('.stage');
-  Array.prototype.forEach.call(stages, function (btn) {
-    btn.addEventListener('click', function () {
-      var open = btn.getAttribute('aria-expanded') === 'true';
-      Array.prototype.forEach.call(stages, function (b) {
-        b.setAttribute('aria-expanded', 'false');
-        var p = document.getElementById(b.getAttribute('aria-controls'));
-        if (p) p.hidden = true;
-      });
-      if (!open) {
-        btn.setAttribute('aria-expanded', 'true');
-        var panel = document.getElementById(btn.getAttribute('aria-controls'));
-        if (panel) panel.hidden = false;
-      }
-    });
-  });
-
-  var ROUTES = {
-    lidar: {
-      tag: 'Fastest and most accurate',
-      html: '<p><strong>LiDAR scan.</strong> Walk the building with an iPhone or iPad Pro and ' +
-            'come out with measured geometry, photos and 360° panoramas, all positioned in ' +
-            'space. One visit, everything collected at once, and the app that does it is ' +
-            'free.</p><p>This is the route we recommend when the hardware is there. It is not ' +
-            'the only route, and every stage after this one happens in a browser.</p>'
-    },
-    splat: {
-      tag: 'Any camera · no special hardware',
-      html: '<p><strong>Gaussian splat or photogrammetry.</strong> The advantage here is that ' +
-            '<strong>the hardware does not matter</strong>: any phone, any camera, any ' +
-            'drone. No LiDAR sensor, no survey rig, nothing to hire. Fly it or walk around ' +
-            'it, and bring the result in as a tracing reference: a PLY point cloud, including ' +
-            'a splat PLY, or a GLB mesh. Large clouds are decimated on import so they stay ' +
-            'workable in the browser.</p><p>The catch is <strong>scale</strong>. A ' +
-            'reconstruction built from photographs has no inherent real-world size, so it has ' +
-            'to be scaled and oriented in the tool that produced it, against GPS, a known ' +
-            'dimension or a scan, before it comes in. Skanna takes the file as it comes. Get ' +
-            'that right and this is how a roof, a façade or a whole site gets captured ' +
-            'without a ladder.</p><p class="ifc-note" style="margin-top:14px">Scale isn\'t the ' +
-            'only catch. See <a href="capture-methods.html">what actually goes wrong with ' +
-            'photogrammetry, NeRFs, Gaussian splats and LiDAR</a>, and what each route costs.</p>'
-    },
-    cad: {
-      tag: 'From the architect or the engineer',
-      html: '<p><strong>CAD you were given.</strong> A DXF drops straight in at its own ' +
-            'real-world scale, with no scaling step at all. An existing IFC model opens alongside ' +
-            'it, so anything already modelled stays modelled.</p><p>A DWG converts to DXF in ' +
-            'any CAD tool in one export. If you would rather not, send it over and I will ' +
-            'convert it for you.</p>'
-    },
-    plan: {
-      tag: 'The most common way in for older buildings',
-      html: '<p><strong>A drawing, a PDF page, a scan or an SVG.</strong> A photo of a paper ' +
-            'plan taped to a wall, a page out of a 1970s permit binder, a scanned blueprint. ' +
-            'Drop it in as a tracing underlay, set the scale once against a dimension you ' +
-            'know, and build the real building on top of it.</p><p>No scanner, no CAD, no ' +
-            'site visit. Most owners already have something that qualifies in a drawer.</p>'
-    },
-    model: {
-      tag: 'Bring what you already own',
-      html: '<p><strong>A 3D model you already have.</strong> Any GLB in metres, from ' +
-            'SketchUp, Blender, Revit, a drone survey or another scanning app, loads as a ' +
-            'reference to trace. Nothing needs converting first, and nothing needs a ' +
-            'plug-in.</p><p>It stays a reference: you trace a real, structured model on top ' +
-            'of it, so the output is proper IFC rather than a mesh with a nice texture.</p>'
-    },
-    scratch: {
-      tag: 'Nothing but a tape measure',
-      html: '<p><strong>Draw it from nothing.</strong> Walls, openings, slabs, roofs, stairs, ' +
-            'railings, services and finishes, straight into the plan editor. No reference of ' +
-            'any kind required.</p><p>Plenty of buildings get modelled exactly this way, and ' +
-            'a model does not have to be finished to be useful. Start with the floor you care ' +
-            'about and add the rest as you go.</p>'
-    }
-  };
-
-  var chips = document.querySelectorAll('.route-chip');
-  Array.prototype.forEach.call(chips, function (chip) {
-    chip.addEventListener('click', function () {
-      var route = ROUTES[chip.getAttribute('data-route')];
-      if (!route || !detail) return;
-      Array.prototype.forEach.call(chips, function (c) { c.setAttribute('aria-selected', 'false'); });
-      chip.setAttribute('aria-selected', 'true');
-      detail.innerHTML = '<span class="tag">' + route.tag + '</span>' + route.html;
-    });
-  });
-})();
-</script>
-
-<script>
-// The hero background holds on its first frame for people who turned motion off.
-(function () {
-  var v = document.querySelector('.hero-bg video');
-  if (v && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    v.removeAttribute('autoplay'); v.pause();
-  }
-})();
-</script>
-<script>
-// Clips further down the page play only while they are on screen, so they
-// don't download with the page and don't run while nobody is looking.
-(function () {
-  var vids = document.querySelectorAll('video[data-autoplay]');
-  function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-  if (!('IntersectionObserver' in window)) { Array.prototype.forEach.call(vids, play); return; }
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) { if (e.isIntersecting) play(e.target); else e.target.pause(); });
-  }, { threshold: 0.25 });
-  Array.prototype.forEach.call(vids, function (v) { io.observe(v); });
-})();
-</script>
+<script src="assets/site.js?v=1"></script>
 </body>
 </html>

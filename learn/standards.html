@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Standards and structure · Skanna</title>
+<meta name="description" content="How a Skanna site, model and twin fit together, the file formats in and out, and the open standards Skanna follows: IFC, IDS, Uniclass 2015, WGS 84 and USIBD LOA.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css?v=1">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="Skanna home">
+      <svg width="24" height="24" viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M50 2 L98 40 L50 98 L2 40 Z" stroke="#f2f2f7" stroke-width="5"/><path d="M50 2 L26 40 M50 2 L74 40 M26 40 L74 40 M26 40 L50 98 M74 40 L50 98 M2 40 L26 40 M74 40 L98 40" stroke="#f2f2f7" stroke-opacity="0.55" stroke-width="3.2"/></svg>
+      Skanna
+    </a>
+    <nav>
+      <a class="hide-sm" href="start.html">Getting started</a>
+      <a class="hide-sm" href="videos.html">Videos</a>
+      <a href="./">Learn</a>
+      <a class="btn-sm" href="https://app.skanna.site/?signup">Start free</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <div class="crumbs"><a href="../">Skanna</a> / <a href="./">Learn</a> / Standards and structure</div>
+    <h1 style="font-size:clamp(2em,4.6vw,3.1em)">Standards and structure<span class="dot">.</span></h1>
+    <p>Skanna is built on open standards, so your building never gets locked in. This page
+    shows how the parts fit together, which files go in and out, and which standards we
+    follow.</p>
+  </div>
+
+  <div class="doc">
+    <aside>
+      <a href="#structure">How it fits together</a>
+      <a href="#formats">Files in and out</a>
+      <a href="#ifc">IFC, the model file</a>
+      <a href="#ids">The handover check</a>
+      <a href="#survey">How each element is known</a>
+      <a href="#place">Place on the map</a>
+      <a href="#regions">Regions</a>
+      <a href="#yours">Your data stays yours</a>
+    </aside>
+    <article>
+
+      <h2 id="structure">How it fits together</h2>
+      <p>Everything about one building lives in one place, called a <strong>site</strong>.</p>
+      <table class="facts">
+        <tr><th>Site</th><td>A building or a plot, with its address or GPS position. It holds folders for scans, photos, 360° panoramas, videos, files and CAD models.</td></tr>
+        <tr><th>Model</th><td>The building you draw in Cadda: storeys, walls, doors, windows, floors, roofs, stairs, rooms, finishes, furniture and building services. One site can hold several models.</td></tr>
+        <tr><th>Drawings</th><td>Plans, elevations and sections, drawn from the model. Change the model and the drawings follow.</td></tr>
+        <tr><th>Twin</th><td>The model published on a link, with its drawings, photos, 360° views and scan meshes. Opens in any browser.</td></tr>
+      </table>
+      <p>The iPhone app makes sites too. A site from the app arrives in Cadda as one ZIP file,
+      with every scan, photo, panorama and note in it.</p>
+
+      <h2 id="formats">Files in and out</h2>
+      <div class="table-scroll">
+      <table class="facts">
+        <tr><th>Goes in</th><td>Site ZIP from the iPhone app. Scan meshes (GLB). Pictures of drawings (PNG, JPG). Line drawings (DXF, SVG). IFC models. Photos, 360° panoramas, videos and any other file you want to keep with the building.</td></tr>
+        <tr><th>Comes out</th><td>IFC (the model). GLB (3D for the web and for rendering). PDF, SVG and DXF (drawings). The site ZIP. A published twin.</td></tr>
+        <tr><th>The model itself</th><td>Saved as plain, documented JSON. That is why your own AI can read and write it through the Skanna connector.</td></tr>
+      </table>
+      </div>
+
+      <h2 id="ifc">IFC, the model file</h2>
+      <p>IFC is the open BIM format from buildingSMART that every serious CAD and BIM program
+      reads. Cadda writes it directly.</p>
+      <ul>
+        <li><strong>IFC4 ADD2 TC1</strong> by default, which every engineering tool reads. <strong>IFC 4.3</strong> (ISO 16739-1:2024) is one click away for tools that already take it.</li>
+        <li>Every file is checked against the full IFC schema with <strong>IfcOpenShell</strong>, and must show zero errors.</li>
+        <li>Every element keeps the same ID from one export to the next. An engineer's comment on a wall still points at that wall after you change it.</li>
+        <li>Elements carry the standard buildingSMART property sets (<code>Pset_WallCommon</code> and the rest), plus Skanna's own sets for notes, tags and survey facts.</li>
+        <li>Every element and room gets a <strong>Uniclass 2015</strong> code (the NBS classification built on ISO 12006-2). A code you set yourself always wins.</li>
+        <li>Concrete, steel and timber grades are read from their standards: EN 206 (C25/30), EN and JIS and ASTM steel grades (S355, SS400, A36).</li>
+      </ul>
+
+      <h2 id="ids">The handover check</h2>
+      <p>A model can look right and still be missing what an engineer needs. So every IFC
+      export runs a check: <strong>31 rules in six areas</strong> (coordination, quantities,
+      structure, energy, services and survey).</p>
+      <p>The rules are also written as an <strong>IDS 1.0</strong> file, the buildingSMART
+      Information Delivery Specification, so your engineer can run the same check in Solibri,
+      BIMcollab or IfcTester. The IDS file is saved next to every IFC.</p>
+      <div class="callout">A model is marked <strong>engineering-ready</strong> only when all 31
+      rules pass. Until then it says <strong>concept model</strong>, and the report lists exactly
+      which elements are missing what.</div>
+
+      <h2 id="survey">How each element is known</h2>
+      <p>For an existing building, an engineer needs to know what was measured and what was
+      assumed. Every element can carry that, and it goes into the IFC.</p>
+      <table class="facts">
+        <tr><th>Status</th><td>Existing, new, to be demolished, temporary or not known.</td></tr>
+        <tr><th>Source</th><td>Scan, drawing, tape, typical, assumed or design. Plus a reference to which scan or sheet, and the date.</td></tr>
+        <tr><th>Accuracy (LOA)</th><td>The USIBD Level of Accuracy band, LOA10 to LOA50. Only ever what a person set, never guessed.</td></tr>
+        <tr><th>Assumed values</th><td>Which parts were not measured, written down so nobody mistakes them for fact.</td></tr>
+      </table>
+
+      <h2 id="place">Place on the map</h2>
+      <p>Put the north arrow and the site position in Cadda, and the IFC carries the building's
+      real place on Earth: <strong>WGS 84</strong> latitude and longitude, true north, and a
+      <strong>UTM</strong> map projection (IfcProjectedCRS and IfcMapConversion). GIS and
+      planning tools then drop the building in the right spot.</p>
+
+      <h2 id="regions">Regions</h2>
+      <p>Building practice differs from country to country. A model starts from its region's
+      defaults (storey height, wall thickness, roof shape and pitch, stair and railing safety rules, and the drawing set a permit needs),
+      and you can change any of them.</p>
+      <p>Regions today: <strong>Thailand, Sweden, Vietnam</strong> and an
+      <strong>international</strong> default. The iPhone app sends the region along with the scan.</p>
+      <div class="callout"><strong>A check, not a stamp.</strong> These are defaults to start from.
+      Drawings for building work still need a qualified professional's check and stamp.</div>
+
+      <h2 id="yours">Your data stays yours</h2>
+      <ul>
+        <li>Scans stay on your phone until you choose to send them.</li>
+        <li>Export the whole model as IFC at any time, and open it in any BIM program.</li>
+        <li>The formats are open and documented. Nothing you make depends on Skanna to be read.</li>
+      </ul>
+      <p>Read the full <a href="../privacy.html">Privacy Policy</a>.</p>
+    </article>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav>
+      <a href="../">Home</a><a href="./">Learn</a><a href="start.html">Getting started</a><a href="videos.html">Videos</a><a href="configurator.html">Material configurator</a><a href="use-cases.html">Use cases</a><a href="../privacy.html">Privacy Policy</a><a href="mailto:anders@skanna.site">Support</a>
+    </nav>
+    <span>© 2026 Skanna OÜ · Registry code 17576052 · Jõe tn 3-313, 10151 Tallinn, Estonia</span>
+  </div>
+</footer>
+<script src="../assets/site.js?v=1"></script>
+</body>
+</html>
