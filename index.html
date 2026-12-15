@@ -16,7 +16,7 @@
 <meta property="og:url" content="https://skanna.site/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://skanna.site/assets/og-image.png">
-<link rel="stylesheet" href="assets/site.css?v=2">
+<link rel="stylesheet" href="assets/site.css?v=3">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -153,7 +153,7 @@
             <div><div class="kicker" style="margin:0 0 4px">iPhone and iPad app</div><h3>Skanna Site Capture</h3></div>
           </div>
           <p><strong>Have an iPhone or iPad with LiDAR?</strong> Walk through your house and scan
-          it. Photos, 360° panoramas and notes come along, true to scale. Free, no account.</p>
+          it room by room, then take 360° photos where it matters. Notes come along, true to scale. Free, no account.</p>
           <p class="muted" style="margin-bottom:6px">No LiDAR? Use what you have:</p>
           <div class="chips">
             <span class="chip">Your drawings</span>
@@ -161,9 +161,9 @@
             <span class="chip">A friend's Pro iPhone</span>
           </div>
           </div>
-          <figure class="phone">
-            <video muted loop playsinline preload="none" data-autoplay poster="assets/app-360-capture-poster.jpg" aria-label="Taking a 360 in the Skanna app: level the phone, tap Start 360, then turn to each dot while frames are taken"><source src="assets/app-360-capture.mp4" type="video/mp4"></video>
-            <figcaption>Taking a 360</figcaption>
+          <figure class="phone" data-cues="0|Scanning a room with LiDAR;12|Taking a 360">
+            <video muted loop playsinline preload="none" data-autoplay poster="assets/app-capture-poster.jpg" aria-label="The Skanna app at work: a LiDAR scan of a room, with a green grid showing what is captured, then a 360 photo taken by turning to each dot"><source src="assets/app-capture.mp4" type="video/mp4"></video>
+            <figcaption>Scanning a room with LiDAR</figcaption>
           </figure>
           </div>
           <div class="act cta-row">
@@ -285,6 +285,6 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=1"></script>
+<script src="assets/site.js?v=2"></script>
 </body>
 </html>

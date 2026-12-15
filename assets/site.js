@@ -35,4 +35,19 @@
       a.replaceWith(box);
     });
   });
+
+  // A phone clip with several parts: the caption follows the part playing.
+  // data-cues="0|First caption;12|Second caption" (seconds|text).
+  document.querySelectorAll('figure[data-cues]').forEach(function (fig) {
+    var v = fig.querySelector('video'), cap = fig.querySelector('figcaption');
+    if (!v || !cap) return;
+    var cues = fig.getAttribute('data-cues').split(';').map(function (c) {
+      var i = c.indexOf('|'); return [parseFloat(c.slice(0, i)), c.slice(i + 1)];
+    });
+    v.addEventListener('timeupdate', function () {
+      var text = cues[0][1];
+      cues.forEach(function (c) { if (v.currentTime >= c[0]) text = c[1]; });
+      if (cap.textContent !== text) cap.textContent = text;
+    });
+  });
 })();
