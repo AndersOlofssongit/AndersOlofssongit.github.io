@@ -17,18 +17,22 @@
     clips.forEach(function (v) { io.observe(v); });
   }
 
-  // YouTube facade. The thumbnail is a plain image; the player (youtube-nocookie)
-  // is only created when someone presses play.
-  document.querySelectorAll('button.yt[data-id]').forEach(function (b) {
-    var id = b.getAttribute('data-id');
-    if (!b.style.backgroundImage) b.style.backgroundImage = 'url(https://i.ytimg.com/vi/' + id + '/hqdefault.jpg)';
-    b.addEventListener('click', function () {
+  // YouTube facade. Each video is a plain link to YouTube with a thumbnail we
+  // host ourselves; on click it turns into the player (youtube-nocookie), so
+  // nothing loads from YouTube until someone presses play.
+  document.querySelectorAll('a.yt[data-id]').forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button === 1) return;
+      ev.preventDefault();
+      var id = a.getAttribute('data-id');
       var f = document.createElement('iframe');
       f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1';
-      f.title = b.getAttribute('aria-label') || 'YouTube video';
+      f.title = a.getAttribute('aria-label') || 'YouTube video';
       f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
       f.allowFullscreen = true;
-      b.innerHTML = ''; b.appendChild(f); b.style.cursor = 'default';
-    }, { once: true });
+      var box = document.createElement('div');
+      box.className = a.className; box.appendChild(f);
+      a.replaceWith(box);
+    });
   });
 })();
