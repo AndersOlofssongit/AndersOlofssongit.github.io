@@ -52,11 +52,11 @@
       <p>Everything about one building lives in one place, called a <strong>site</strong>.</p>
       <table class="facts">
         <tr><th>Site</th><td>A building or a plot, with its address or GPS position. It holds folders for scans, photos, 360° panoramas, videos, files and CAD models.</td></tr>
-        <tr><th>Model</th><td>The building you draw in Cadda: storeys, walls, doors, windows, floors, roofs, stairs, rooms, finishes, furniture and building services. One site can hold several models.</td></tr>
+        <tr><th>Model</th><td>The building you draw in CADDA: storeys, walls, doors, windows, floors, roofs, stairs, rooms, finishes, furniture and building services. One site can hold several models.</td></tr>
         <tr><th>Drawings</th><td>Plans, elevations and sections, drawn from the model. Change the model and the drawings follow.</td></tr>
         <tr><th>Twin</th><td>The model published on a link, with its drawings, photos, 360° views and scan meshes. Opens in any browser.</td></tr>
       </table>
-      <p>The iPhone app makes sites too. A site from the app arrives in Cadda as one ZIP file,
+      <p>The iPhone app makes sites too. A site from the app arrives in CADDA as one ZIP file,
       with every scan, photo, panorama and note in it.</p>
 
       <h2 id="formats">Files in and out</h2>
@@ -70,7 +70,7 @@
 
       <h2 id="ifc">IFC, the model file</h2>
       <p>IFC is the open BIM format from buildingSMART that every serious CAD and BIM program
-      reads. Cadda writes it directly.</p>
+      reads. CADDA writes it directly.</p>
       <ul>
         <li><strong>IFC4 ADD2 TC1</strong> by default, which every engineering tool reads. <strong>IFC 4.3</strong> (ISO 16739-1:2024) is one click away for tools that already take it.</li>
         <li>Every file is checked against the full IFC schema with <strong>IfcOpenShell</strong>, and must show zero errors.</li>
@@ -102,7 +102,7 @@
       </table>
 
       <h2 id="place">Place on the map</h2>
-      <p>Put the north arrow and the site position in Cadda, and the IFC carries the building's
+      <p>Put the north arrow and the site position in CADDA, and the IFC carries the building's
       real place on Earth: <strong>WGS 84</strong> latitude and longitude, true north, and a
       <strong>UTM</strong> map projection (IfcProjectedCRS and IfcMapConversion). GIS and
       planning tools then drop the building in the right spot.</p>
@@ -113,6 +113,10 @@
       and you can change any of them.</p>
       <p>Regions today: <strong>Thailand, Sweden, Vietnam</strong> and an
       <strong>international</strong> default. The iPhone app sends the region along with the scan.</p>
+      <p>The build-up library goes further. It knows the typical walls, floors, ceilings, roofs,
+      windows and doors, by decade, in <strong>11 countries</strong>: Sweden, Norway, Denmark, the
+      United Kingdom, Germany, France, Spain, Lebanon, South Africa, Thailand and Vietnam. CADDA
+      finds the country from the site's place on the map and lists its build-ups first.</p>
       <div class="callout"><strong>A check, not a stamp.</strong> These are defaults to start from.
       Drawings for building work still need a qualified professional's check and stamp.</div>
 
