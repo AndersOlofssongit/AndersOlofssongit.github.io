@@ -133,5 +133,9 @@
   "intensity": 1,
   "horizonFadeDeg": 12,
   "lighting": false
+ },
+ "gps": {
+  "lat": 12.5335,
+  "lng": 99.9356
  }
 }
