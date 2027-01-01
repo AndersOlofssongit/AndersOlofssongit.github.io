@@ -1,0 +1,435 @@
+{
+  "version": 1,
+  "name": "Skanna Demo",
+  "subtitle": "Apartment",
+  "models": [
+    {
+      "name": "Skanna Demo",
+      "file": "models/Skanna Demo.ifc"
+    }
+  ],
+  "pins": [
+    {
+      "id": "86482c8e",
+      "label": "Living room photo",
+      "body": "A photo pinned to the model. Add a note, a photo or a 360 to any spot.",
+      "position": [
+        6.5600000000000005,
+        1.5,
+        -9.570000000000002
+      ],
+      "normal": [
+        0,
+        1,
+        0
+      ],
+      "createdAt": "2026-08-17T13:08:21.883Z",
+      "photo": "media/photo1.jpg",
+      "panorama": null,
+      "replies": []
+    },
+    {
+      "id": "703a1065",
+      "label": "Kitchen photo",
+      "body": "A photo pinned to the model. Add a note, a photo or a 360 to any spot.",
+      "position": [
+        6.089999999999999,
+        1.5,
+        -10.500000000000002
+      ],
+      "normal": [
+        0,
+        1,
+        0
+      ],
+      "createdAt": "2026-08-17T13:10:11.038Z",
+      "photo": "media/photo2.jpg",
+      "panorama": null,
+      "replies": []
+    },
+    {
+      "id": "c477c657",
+      "label": "Master bathroom",
+      "body": "A 360 photo, taken from this spot. Look around.",
+      "position": [
+        2.35,
+        1.5,
+        -12.100000000000001
+      ],
+      "normal": [
+        0,
+        1,
+        0
+      ],
+      "createdAt": "2026-09-02T23:59:33.567Z",
+      "photo": null,
+      "panorama": "media/masterbath.jpg",
+      "replies": []
+    },
+    {
+      "id": "a80e023c",
+      "label": "Dressing room",
+      "body": "A 360 photo, taken from this spot. Look around.",
+      "position": [
+        2.35,
+        1.5,
+        -9.700000000000001
+      ],
+      "normal": [
+        0,
+        1,
+        0
+      ],
+      "createdAt": "2026-09-02T23:59:42.395Z",
+      "photo": null,
+      "panorama": "media/masterwic.jpg",
+      "replies": []
+    },
+    {
+      "id": "113c8826",
+      "label": "Master bedroom",
+      "body": "A 360 photo, taken from this spot. Look around.",
+      "position": [
+        1.25,
+        1.5,
+        -7.7
+      ],
+      "normal": [
+        0,
+        1,
+        0
+      ],
+      "createdAt": "2026-09-02T23:59:49.072Z",
+      "photo": null,
+      "panorama": "media/masterbed.jpg",
+      "replies": []
+    },
+    {
+      "id": "b223a0a7",
+      "label": "Kitchen",
+      "body": "A 360 photo, taken from this spot. Look around.",
+      "position": [
+        8.65,
+        1.5,
+        -12.15
+      ],
+      "normal": [
+        0,
+        1,
+        0
+      ],
+      "createdAt": "2026-09-02T23:59:58.972Z",
+      "photo": null,
+      "panorama": "media/kit.jpg",
+      "replies": []
+    },
+    {
+      "id": "e365e729",
+      "label": "Living room",
+      "body": "A 360 photo, taken from this spot. Look around.",
+      "position": [
+        8.4,
+        1.5,
+        -6.300000000000001
+      ],
+      "normal": [
+        0,
+        1,
+        0
+      ],
+      "createdAt": "2026-09-03T00:00:19.150Z",
+      "photo": null,
+      "panorama": "media/liv.jpg",
+      "replies": []
+    },
+    {
+      "id": "0e1474c4",
+      "label": "Office",
+      "body": "A 360 photo, taken from this spot. Look around.",
+      "position": [
+        8.5,
+        1.5,
+        -17.05
+      ],
+      "normal": [
+        0,
+        1,
+        0
+      ],
+      "createdAt": "2026-09-03T00:08:16.232Z",
+      "photo": null,
+      "panorama": "media/office.jpg",
+      "replies": []
+    },
+    {
+      "id": "3a87c6a9",
+      "label": "Bedroom 2",
+      "body": "A 360 photo, taken from this spot. Look around.",
+      "position": [
+        2.25,
+        1.5,
+        -17
+      ],
+      "normal": [
+        0,
+        1,
+        0
+      ],
+      "createdAt": "2026-09-03T00:08:21.645Z",
+      "photo": null,
+      "panorama": "media/bed1.jpg",
+      "replies": []
+    },
+    {
+      "id": "7b83e645",
+      "label": "Shower room",
+      "body": "A 360 photo, taken from this spot. Look around.",
+      "position": [
+        1.4000000000000001,
+        1.5,
+        -14.25
+      ],
+      "normal": [
+        0,
+        1,
+        0
+      ],
+      "createdAt": "2026-09-03T00:08:26.986Z",
+      "photo": null,
+      "panorama": "media/wc.jpg",
+      "replies": []
+    },
+    {
+      "id": "169b3ca5",
+      "label": "Laundry",
+      "body": "A 360 photo, taken from this spot. Look around.",
+      "position": [
+        8,
+        1.5,
+        -14.950000000000001
+      ],
+      "normal": [
+        0,
+        1,
+        0
+      ],
+      "createdAt": "2026-09-03T00:10:07.112Z",
+      "photo": null,
+      "panorama": "media/laundry.jpg",
+      "replies": []
+    },
+    {
+      "id": "f6f20e1f",
+      "label": "Hall",
+      "body": "A 360 photo, taken from this spot. Look around.",
+      "position": [
+        5.550000000000001,
+        1.5,
+        -13.450000000000001
+      ],
+      "normal": [
+        0,
+        1,
+        0
+      ],
+      "createdAt": "2026-09-03T00:12:18.100Z",
+      "photo": null,
+      "panorama": "media/hall.jpg",
+      "replies": []
+    }
+  ],
+  "gps": {
+    "lat": 60,
+    "lng": 18
+  },
+  "northDeg": 14.999999999999998,
+  "scans": [
+    {
+      "name": "LiDAR scan",
+      "file": "models/Scan.glb",
+      "alignment": {
+        "rotDeg": 271.5,
+        "tx": 5.225885531898167,
+        "ty": 9.907261447375152,
+        "tz": 1.324
+      }
+    }
+  ],
+  "scansOff": true,
+  "bim": {
+    "file": "bim.json",
+    "assets": [
+      {
+        "assetId": "custom:skanna-demo-mural",
+        "file": "bim-assets/mural.glb",
+        "format": "glb"
+      },
+      {
+        "assetId": "custom:skanna-demo-pair",
+        "file": "bim-assets/pair.glb",
+        "format": "glb"
+      },
+      {
+        "assetId": "custom:skanna-demo-section",
+        "file": "bim-assets/section.glb",
+        "format": "glb"
+      },
+      {
+        "assetId": "custom:skanna-demo-model",
+        "file": "bim-assets/model.glb",
+        "format": "glb"
+      },
+      {
+        "assetId": "custom:skanna-demo-plan",
+        "file": "bim-assets/plan.glb",
+        "format": "glb"
+      },
+      {
+        "assetId": "custom:skanna-demo-logo",
+        "file": "bim-assets/logo.glb",
+        "format": "glb"
+      }
+    ]
+  },
+  "skybox": {
+    "file": "media/skybox.jpg",
+    "yawDeg": 63.31,
+    "pitchDeg": 0,
+    "intensity": 1,
+    "horizonFadeDeg": 12,
+    "lighting": false
+  },
+  "drawings": {
+    "style": {
+      "size": "A3",
+      "convention": "centreline",
+      "cutHeight": 1.2,
+      "cutAlong": "x",
+      "cutFrac": 0.5,
+      "manualDenom": null,
+      "layers": {},
+      "fields": {
+        "project.name": "SKANNA DEMO",
+        "project.location": "Apartment",
+        "project.subtitle": "Example drawing set",
+        "project.addr1": " ",
+        "project.addr2": " ",
+        "owner.name": "SKANNA",
+        "owner.addr1": "skanna.site",
+        "owner.addr2": " "
+      },
+      "showBlocks": true,
+      "showLegend": true
+    },
+    "layerSwitch": true
+  },
+  "screens": {
+    "1022cc4b": {
+      "video": "media/tv-film.mp4",
+      "image": "media/tv-still.jpg"
+    },
+    "monitor": {
+      "image": "media/tv-still.jpg"
+    }
+  },
+  "lampGain": 0.3,
+  "tryIt": [
+    {
+      "label": "Turn on the TV",
+      "use": [
+        "item:1022cc4b"
+      ],
+      "eye": [
+        7.5,
+        1.45,
+        -7.3
+      ],
+      "at": [
+        10.2,
+        1.15,
+        -7.6
+      ]
+    },
+    {
+      "label": "Living room lights",
+      "use": [
+        "item:adaceabe"
+      ],
+      "eye": [
+        5.7,
+        1.65,
+        -13.3
+      ],
+      "at": [
+        7.6,
+        1.3,
+        -7.5
+      ]
+    },
+    {
+      "label": "Open the terrace",
+      "use": [
+        "opening:o38",
+        "opening:o37"
+      ],
+      "eye": [
+        7.6,
+        1.6,
+        -9.6
+      ],
+      "at": [
+        7.5,
+        1.3,
+        -5
+      ]
+    },
+    {
+      "label": "Air conditioning",
+      "use": [
+        "item:ac-living"
+      ],
+      "eye": [
+        5.6,
+        1.6,
+        -12.2
+      ],
+      "at": [
+        7.7,
+        2,
+        -8.9
+      ]
+    },
+    {
+      "label": "Ceiling fan",
+      "use": [
+        "item:fan-master"
+      ],
+      "eye": [
+        4.1,
+        1.5,
+        -7.9
+      ],
+      "at": [
+        2,
+        1.5,
+        -5.6
+      ]
+    },
+    {
+      "label": "Fold out the sofa bed",
+      "use": [
+        "item:sofabed"
+      ],
+      "eye": [
+        7,
+        1.75,
+        -16.3
+      ],
+      "at": [
+        9.7,
+        0.75,
+        -17.1
+      ]
+    }
+  ]
+}
