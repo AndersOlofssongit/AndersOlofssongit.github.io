@@ -50,4 +50,30 @@
       if (cap.textContent !== text) cap.textContent = text;
     });
   });
+
+  // Renders: one view, the 3D model on the left and the render on the right.
+  document.querySelectorAll('[data-compare]').forEach(function (box) {
+    var dir = box.getAttribute('data-compare'), stage = box.querySelector('.stage'), range = box.querySelector('input');
+    var before = box.querySelector('.before'), after = box.querySelector('.after'), right = box.querySelector('.right');
+    var view = 'garden', level = 'styled', held = false;
+    var names = { garden: 'the garden side', street: 'the street side', dusk: 'the entrance at dusk', drone: 'the house from above' };
+    function move() { box.style.setProperty('--pos', range.value + '%'); }
+    function show() {
+      before.src = dir + view + '-plan.jpg'; after.src = dir + view + '-' + level + '.jpg';
+      before.alt = '3D model of ' + names[view];
+      right.textContent = level === 'basic' ? 'Basic render' : 'Styled render';
+      after.alt = right.textContent + ' of ' + names[view];
+      box.querySelectorAll('button').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.dataset.view ? b.dataset.view === view : b.dataset.level === level));
+      });
+    }
+    function drag(e) { var r = stage.getBoundingClientRect(); range.value = (e.clientX - r.left) / r.width * 100; move(); }
+    range.addEventListener('input', move);
+    box.querySelectorAll('button').forEach(function (b) {
+      b.addEventListener('click', function () { if (b.dataset.view) view = b.dataset.view; else level = b.dataset.level; show(); });
+    });
+    stage.addEventListener('pointerdown', function (e) { held = true; stage.setPointerCapture(e.pointerId); drag(e); });
+    stage.addEventListener('pointermove', function (e) { if (held) drag(e); });
+    ['pointerup', 'pointercancel'].forEach(function (t) { stage.addEventListener(t, function () { held = false; }); });
+  });
 })();

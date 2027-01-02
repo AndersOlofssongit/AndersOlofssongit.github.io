@@ -16,7 +16,7 @@
 <meta property="og:url" content="https://skanna.site/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://skanna.site/assets/og-image.png">
-<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/site.css?v=4">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -52,6 +52,7 @@
     </a>
     <nav>
       <a class="hide-sm" href="#how">How it works</a>
+      <a class="hide-sm" href="#renders">Renders</a>
       <a class="hide-sm" href="#prices">Prices</a>
       <a href="learn/">Learn</a>
       <a class="btn-sm" href="https://app.skanna.site/?signup">Start free</a>
@@ -175,6 +176,62 @@
     </div>
   </section>
 
+  <section id="renders">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Renders</div>
+        <h2>Beauty is nice. What's underneath matters most.</h2>
+        <p>These pictures come from the building model itself. The walls, windows and stairs you see
+        are the same ones as in the drawings. Change the model, and the next picture follows.</p>
+      </div>
+      <div class="compare" data-compare="assets/renders/" style="--pos:50%">
+        <div class="stage">
+          <img class="after" src="assets/renders/garden-styled.jpg" width="1600" height="1067" loading="lazy" alt="Styled render: a white house with a wooden deck, a set table and lit rooms behind linen curtains">
+          <img class="before" src="assets/renders/garden-plan.jpg" width="1600" height="1067" loading="lazy" alt="The same view of the house as a plain 3D model">
+          <span class="tag left">3D model</span><span class="tag right">Styled render</span>
+          <i class="bar" aria-hidden="true"></i>
+        </div>
+        <input type="range" min="0" max="100" value="50" aria-label="Slide between the 3D model and the render">
+        <div class="picks">
+          <div role="group" aria-label="View">
+            <button type="button" data-view="garden" aria-pressed="true">Garden</button><button type="button" data-view="street" aria-pressed="false">Street</button><button type="button" data-view="dusk" aria-pressed="false">Dusk</button><button type="button" data-view="drone" aria-pressed="false">Drone</button>
+          </div>
+          <div role="group" aria-label="Render">
+            <button type="button" data-level="basic" aria-pressed="false">Basic</button><button type="button" data-level="styled" aria-pressed="true">Styled</button>
+          </div>
+        </div>
+        <p class="small">A made-up house on a made-up plot. Furniture, curtains, lamps and toys are staging.</p>
+      </div>
+      <div class="cards" style="margin-top:36px">
+        <div class="card">
+          <h3>Do it yourself</h3>
+          <div class="price">Free</div>
+          <p>Draw your own home in CADDA and look at it in 3D from every side. The IFC file is yours,
+          so you can also render it in a program you already use.</p>
+          <div class="act"><a class="btn-ghost" href="https://app.skanna.site/?signup">Start free</a></div>
+        </div>
+        <div class="card">
+          <h3>Basic render</h3>
+          <div class="price"><small>from</small> €290 <small>per scene</small></div>
+          <p>We make the photoreal pictures from your model, with materials and daylight, and grass and
+          trees when it is seen from outside.</p>
+          <div class="act"><a class="btn-ghost" href="mailto:anders@skanna.site?subject=Basic%20render">Ask for a quote</a></div>
+        </div>
+        <div class="card hi">
+          <h3>Styled render</h3>
+          <div class="price"><small>from</small> €490 <small>per scene</small></div>
+          <p>The same, furnished and lived in. You choose the curtains, the lamps, the colours and who
+          could live there.</p>
+          <div class="act"><a class="btn" href="mailto:anders@skanna.site?subject=Styled%20render">Ask for a quote</a></div>
+        </div>
+      </div>
+      <p class="muted" style="margin-top:22px;max-width:70ch">The starting price is for one apartment with a finished model, and two
+      pictures are included. More pictures of the same scene are €60 each. You always get a quote first.
+      Large projects with many rounds of changes are priced on their own.</p>
+      <p class="small">No model yet? We can make one from your drawings or scans. Write to anders@skanna.site.</p>
+    </div>
+  </section>
+
   <section id="in-use">
     <div class="wrap">
       <div class="sec-head">
@@ -243,7 +300,7 @@
           <div class="price">Quoted</div>
           <p>Send us your drawings or scans and get the finished model back. Or let us set up
           your buildings and systems on Skanna.</p>
-          <p class="small">Priced per project.</p>
+          <p class="small">Priced per project. <a href="#renders">Renders from €290</a>.</p>
           <div class="act"><a class="btn-ghost" href="mailto:anders@skanna.site?subject=Skanna%20project">Talk about a project</a></div>
         </div>
       </div>
@@ -301,6 +358,6 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=2"></script>
+<script src="assets/site.js?v=3"></script>
 </body>
 </html>
